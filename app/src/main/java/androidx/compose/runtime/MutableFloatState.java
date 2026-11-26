@@ -1,0 +1,44 @@
+package androidx.compose.runtime;
+
+/* JADX INFO: compiled from: SnapshotFloatState.kt */
+/* JADX INFO: loaded from: classes.dex */
+@kotlin.Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\b\n\bg\u0018\u00002\u00020\u00012\b\u0012\u0004\u0012\u00020\u00030\u0002R\u0018\u0010\u0004\u001a\u00020\u0003X¦\u000e¢\u0006\f\u001a\u0004\b\u0005\u0010\u0006\"\u0004\b\u0007\u0010\bR$\u0010\t\u001a\u00020\u00032\u0006\u0010\t\u001a\u00020\u00038W@WX\u0096\u000e¢\u0006\f\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\bø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\rÀ\u0006\u0003"}, d2 = {"Landroidx/compose/runtime/MutableFloatState;", "Landroidx/compose/runtime/FloatState;", "Landroidx/compose/runtime/MutableState;", "", "floatValue", "getFloatValue", "()F", "setFloatValue", "(F)V", "value", "getValue", "()Ljava/lang/Float;", "setValue", "runtime_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+public interface MutableFloatState extends androidx.compose.runtime.FloatState, androidx.compose.runtime.MutableState<java.lang.Float> {
+    @Override // androidx.compose.runtime.FloatState
+    float getFloatValue();
+
+    void setFloatValue(float f);
+
+    static /* synthetic */ float access$getValue$jd(androidx.compose.runtime.MutableFloatState mutableFloatState) {
+        return super.getValue().floatValue();
+    }
+
+    @Override // androidx.compose.runtime.MutableState
+    /* bridge */ /* synthetic */ default void setValue(java.lang.Float f) {
+        setValue(f.floatValue());
+    }
+
+    /* JADX INFO: compiled from: SnapshotFloatState.kt */
+    @kotlin.Metadata(k = 3, mv = {1, 8, 0}, xi = 48)
+    public static final class DefaultImpls {
+        @java.lang.Deprecated
+        public static java.lang.Float getValue(androidx.compose.runtime.MutableFloatState mutableFloatState) {
+            return java.lang.Float.valueOf(androidx.compose.runtime.MutableFloatState.access$getValue$jd(mutableFloatState));
+        }
+
+        @java.lang.Deprecated
+        public static void setValue(androidx.compose.runtime.MutableFloatState mutableFloatState, float f) {
+            androidx.compose.runtime.MutableFloatState.super.setValue(f);
+        }
+    }
+
+    /* JADX WARN: Can't rename method to resolve collision */
+    @Override // androidx.compose.runtime.FloatState, androidx.compose.runtime.State
+    default java.lang.Float getValue() {
+        return java.lang.Float.valueOf(getFloatValue());
+    }
+
+    default void setValue(float f) {
+        setFloatValue(f);
+    }
+}

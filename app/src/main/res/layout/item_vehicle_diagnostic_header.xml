@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:layout_marginBottom="4dp"
+    android:paddingStart="6dp"
+    android:paddingEnd="6dp">
+    <View
+        android:background="#00e5ff"
+        android:layout_width="3dp"
+        android:layout_height="14dp"/>
+    <TextView
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:textColor="#00e5ff"
+        android:id="@+id/tv_diag_category_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="KATEGORI"
+        android:fontFamily="@font/misans"
+        android:layout_marginStart="8dp"
+        android:letterSpacing="0.08"/>
+</LinearLayout>

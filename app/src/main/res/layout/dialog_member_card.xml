@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:id="@+id/card_dialog_root"
+    android:background="#d9080e13"
+    android:focusable="true"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ImageView
+        android:id="@+id/iv_card_pure_png"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:scaleType="fitCenter"
+        android:adjustViewBounds="true"
+        android:layout_centerInParent="true"
+        android:contentDescription="Kartu Anggota J5 Evo Community"/>
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:id="@+id/layout_card_loading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true">
+        <ProgressBar
+            android:id="@+id/pb_card_loading"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:indeterminate="true"
+            android:indeterminateTint="#00ffd2"/>
+        <TextView
+            android:textSize="13sp"
+            android:textColor="#00ffd2"
+            android:id="@+id/tv_card_loading_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Mempersiapkan Kartu Anggota..."
+            android:fontFamily="sans-serif-medium"/>
+    </LinearLayout>
+    <FrameLayout
+        android:id="@+id/container_card_webview"
+        android:visibility="invisible"
+        android:layout_width="480dp"
+        android:layout_height="match_parent"
+        android:layout_centerInParent="true"
+        android:alpha="0"/>
+    <TextView
+        android:textSize="12sp"
+        android:textColor="#80a0b0"
+        android:id="@+id/tv_tap_to_close"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="28dp"
+        android:text="Ketuk di mana saja untuk menutup"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.04"/>
+</RelativeLayout>

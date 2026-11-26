@@ -1,0 +1,712 @@
+{
+  "metadata": {
+    "vehicle_brand": "Jaecoo",
+    "vehicle_model": "J5 EV",
+    "chery_platform_code": "T13J",
+    "powertrain_type": "BEV (Battery Electric Vehicle)",
+    "recorded_timestamp": "2026-10-28T02:56:00+07:00",
+    "hardware_soc": "SemiDrive X9 Octa-core Cortex-A55",
+    "hardware_ram": "8 GB LPDDR4X (6GB Android + 2GB Safety OS)",
+    "display_resolution": "1440x1920 Portrait (240 DPI)",
+    "os_version": "Android Automotive 12 (API 31)",
+    "vhal_interface": "android.car.CarPropertyManager / VendorVehicle CAN v2.0"
+  },
+  "telemetry_categories": [
+    {
+      "category_name": "Transmisi & Drivetrain",
+      "category_id": "drivetrain",
+      "properties": [
+        {
+          "name": "Posisi Tuas Transmisi (Gear)",
+          "key": "gear_position",
+          "property_id_hex": "0x21401045",
+          "property_id_dec": 557846597,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 1,
+          "current_label": "P",
+          "options": [
+            { "value": 0, "code": "INIT", "label": "Initial / Neutralizing", "description": "Status inisialisasi modul TCU" },
+            { "value": 1, "code": "P", "label": "Parkir (Park)", "description": "Transmisi terkunci secara mekanis" },
+            { "value": 2, "code": "R", "label": "Mundur (Reverse)", "description": "Arah mundur aktif, kamera mundur aktif" },
+            { "value": 3, "code": "N", "label": "Netral (Neutral)", "description": "Kopling bebas tanpa gaya putar" },
+            { "value": 4, "code": "D", "label": "Maju (Drive)", "description": "Mode berkendara normal maju" }
+          ],
+          "notes": "Chery Proprietary VHAL Property 0x21401045. Memancarkan event onChange saat tuas gigi fisik dipindahkan."
+        },
+        {
+          "name": "Kecepatan Roda Kendaraan (Wheel Speed)",
+          "key": "vehicle_speed",
+          "property_id_hex": "0x11600207",
+          "property_id_dec": 291504647,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "km/h",
+          "current_value": 0,
+          "range": { "min": 0, "max": 220, "step": 1 },
+          "notes": "AOSP PERF_VEHICLE_SPEED dibaca dalam m/s dan dikonversi ke km/h (* 3.6f) dengan rate 5 Hz."
+        },
+        {
+          "name": "Rem Parkir Elektrik (Electric Parking Brake - EPB)",
+          "key": "parking_brake",
+          "property_id_hex": "0x11200402",
+          "property_id_dec": 287310850,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 1,
+          "current_label": "APPLIED",
+          "options": [
+            { "value": 0, "code": "RELEASED", "label": "Rilis (Disengaged)", "description": "Rem tangan tidak aktif" },
+            { "value": 1, "code": "APPLIED", "label": "Aktif (Engaged)", "description": "Rem tangan terkunci aktif" },
+            { "value": 2, "code": "RELEASING", "label": "Sedang Rilis", "description": "Motor kaliper sedang melepas rem" },
+            { "value": 3, "code": "APPLYING", "label": "Sedang Mengunci", "description": "Motor kaliper sedang mengunci rem" },
+            { "value": 5, "code": "ERROR", "label": "Gangguan EPB", "description": "Terdeteksi malfungsi pada sistem EPB" }
+          ],
+          "notes": "Mendukung fallback AOSP PARKING_BRAKE_ON dan Chery CAN 0x21401049."
+        },
+        {
+          "name": "Odometer Total (Jarak Tempuh Total)",
+          "key": "odometer_km",
+          "property_id_hex": "0x11600204",
+          "property_id_dec": 291504644,
+          "data_type": "FLOAT",
+          "is_realtime": false,
+          "update_type": "POLLING_1S",
+          "unit": "km",
+          "current_value": 1842.0,
+          "range": { "min": 0.0, "max": 999999.0, "step": 0.1 },
+          "notes": "Total jarak tempuh kendaraan sejak perakitan pabrik. Menggunakan sensor CAN ODOMETER_KM_430."
+        },
+        {
+          "name": "Jarak Tempuh Trip A",
+          "key": "trip_a_km",
+          "property_id_hex": "0x21401316",
+          "property_id_dec": 557847318,
+          "data_type": "FLOAT",
+          "is_realtime": false,
+          "update_type": "POLLING_1S",
+          "unit": "km",
+          "current_value": 124.5,
+          "range": { "min": 0.0, "max": 9999.9, "step": 0.1 },
+          "notes": "Jarak tempuh trip A yang dapat direset pengguna melalui speedometer/MID."
+        },
+        {
+          "name": "Jarak Tempuh Trip B",
+          "key": "trip_b_km",
+          "property_id_hex": "0x21401318",
+          "property_id_dec": 557847320,
+          "data_type": "FLOAT",
+          "is_realtime": false,
+          "update_type": "POLLING_1S",
+          "unit": "km",
+          "current_value": 450.2,
+          "range": { "min": 0.0, "max": 9999.9, "step": 0.1 },
+          "notes": "Jarak tempuh trip B yang dapat direset pengguna."
+        }
+      ]
+    },
+    {
+      "category_name": "Mode Berkendara & Dinamika Kendaraan",
+      "category_id": "drive_mode",
+      "properties": [
+        {
+          "name": "Mode Berkendara (Drive Mode)",
+          "key": "drive_mode",
+          "property_id_hex": "0x2140118b",
+          "property_id_dec": 557846923,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 1,
+          "current_label": "NORMAL",
+          "options": [
+            { "value": 0, "code": "ECO", "label": "Eco Mode", "description": "Optimalisasi efisiensi konsumsi daya baterai, akselerasi halus" },
+            { "value": 1, "code": "NORMAL", "label": "Normal Mode", "description": "Keseimbangan kenyamanan berkendara dan respon tenaga" },
+            { "value": 2, "code": "SPORT", "label": "Sport Mode", "description": "Respon torsi instan maksimum, kemudi lebih presisi & berat" },
+            { "value": 3, "code": "SNOW", "label": "Snow Mode", "description": "Traksi permukaan licin untuk mengurangi selip ban" },
+            { "value": 4, "code": "MUD", "label": "Mud Mode", "description": "Pengaturan diferensial elektronik untuk medan berlumpur" },
+            { "value": 5, "code": "OFF_ROAD", "label": "Off-Road Mode", "description": "Mode segala medan dengan respon kontrol traksi khusus" },
+            { "value": 7, "code": "SAND", "label": "Sand Mode", "description": "Pencegahan roda amblas pada permukaan berpasir" }
+          ],
+          "notes": "Terhubung dengan CarVehicle$DriveModeSet pada framework Chery Jaecoo J5."
+        },
+        {
+          "name": "Tingkat Pengereman Regeneratif (Energy Regeneration)",
+          "key": "regen_level",
+          "property_id_hex": "0x214012d5",
+          "property_id_dec": 557847253,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 2,
+          "current_label": "MEDIUM",
+          "options": [
+            { "value": 1, "code": "LOW", "label": "Rendah (Low)", "description": "Deselerasi lembut seperti mobil bensin konvensional" },
+            { "value": 2, "code": "MEDIUM", "label": "Sedang (Medium)", "description": "Deselerasi seimbang dengan pemulihan daya optimal" },
+            { "value": 3, "code": "HIGH", "label": "Tinggi (High / One-Pedal)", "description": "Pengereman regeneratif kuat saat pedal gas diangkat" }
+          ],
+          "notes": "Diatur melalui menu Pengaturan Daya Baru (CarNewEnergy$EgyRegenLevelSet)."
+        },
+        {
+          "name": "Sistem Auto Hold (Tahan Rem Otomatis)",
+          "key": "auto_hold",
+          "property_id_hex": "0x214011d0",
+          "property_id_dec": 557846992,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 1,
+          "current_label": "STANDBY",
+          "options": [
+            { "value": 0, "code": "OFF", "label": "Mati (OFF)", "description": "Fungsi Auto Hold dinonaktifkan" },
+            { "value": 1, "code": "STANDBY", "label": "Siaga (Standby)", "description": "Sistem aktif dan siap menahan rem saat berhenti total" },
+            { "value": 2, "code": "ACTIVE", "label": "Menahan (Active)", "description": "Rem sedang aktif menahan mobil di lampu merah / tanjakan" }
+          ],
+          "notes": "CarVehicle$AutoHoldSts."
+        },
+        {
+          "name": "Sensasi Pedal Rem (Brake Pedal Feel)",
+          "key": "brake_pedal_feel",
+          "property_id_hex": "0x214013d6",
+          "property_id_dec": 557847510,
+          "data_type": "ENUM",
+          "is_realtime": false,
+          "update_type": "POLLING_1S",
+          "unit": "enum",
+          "current_value": 1,
+          "current_label": "COMFORT",
+          "options": [
+            { "value": 1, "code": "COMFORT", "label": "Comfort", "description": "Gigitan pedal rem progresif dan empuk untuk kenyamanan" },
+            { "value": 2, "code": "SPORT", "label": "Sport", "description": "Respon rem langsung dan padat untuk pengendalian agresif" }
+          ],
+          "notes": "CarVehicle$BrakepedalfeelModeSet."
+        },
+        {
+          "name": "Sensasi Bobot Kemudi (EPS Steering Feel)",
+          "key": "steering_assist_style",
+          "property_id_hex": "0x214013d7",
+          "property_id_dec": 557847511,
+          "data_type": "ENUM",
+          "is_realtime": false,
+          "update_type": "POLLING_1S",
+          "unit": "enum",
+          "current_value": 1,
+          "current_label": "LIGHT",
+          "options": [
+            { "value": 1, "code": "LIGHT", "label": "Ringan (Comfort / Light)", "description": "Putaran setir enteng, ideal untuk parkir dan berkendara santai" },
+            { "value": 0, "code": "HEAVY", "label": "Mantap (Sport / Heavy)", "description": "Bobot kemudi lebih mantap dan stabil pada kecepatan tinggi" }
+          ],
+          "notes": "CarVehicle$EPSAssistanceStyleSet."
+        }
+      ]
+    },
+    {
+      "category_name": "Baterai EV & Pengisian Daya",
+      "category_id": "battery_power",
+      "properties": [
+        {
+          "name": "Kapasitas Sisa Baterai (SOC - State of Charge)",
+          "key": "battery_soc_percent",
+          "property_id_hex": "0x214012c2",
+          "property_id_dec": 557847234,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "POLLING_1S",
+          "unit": "%",
+          "current_value": 59.0,
+          "range": { "min": 0.0, "max": 100.0, "step": 0.1 },
+          "notes": "Dibaca dari CAN ID presisi tinggi Chery EV (0x214012c2 / 0x214012cc). Memiliki resolusi 2 desimal jika nilai mentah > 100."
+        },
+        {
+          "name": "Kesehatan Baterai (SOH - State of Health)",
+          "key": "battery_soh_percent",
+          "property_id_hex": "0x214012cb",
+          "property_id_dec": 557847243,
+          "data_type": "INT",
+          "is_realtime": false,
+          "update_type": "POLLING_1S",
+          "unit": "%",
+          "current_value": 100,
+          "range": { "min": 1, "max": 100, "step": 1 },
+          "notes": "Kesehatan sel kimia baterai traksi tegangan tinggi."
+        },
+        {
+          "name": "Perkiraan Jarak Tempuh Dinamis (Dynamic Range)",
+          "key": "battery_range_km",
+          "property_id_hex": "0x2140104f",
+          "property_id_dec": 557846607,
+          "data_type": "INT",
+          "is_realtime": true,
+          "update_type": "POLLING_1S",
+          "unit": "km",
+          "current_value": 272,
+          "range": { "min": 0, "max": 600, "step": 1 },
+          "notes": "Dihitung secara adaptif berdasarkan riwayat gaya berkendara, penggunaan AC, dan beban jalan."
+        },
+        {
+          "name": "Kapasitas Total Paket Baterai (Total Pack Capacity)",
+          "key": "battery_pack_capacity_kwh",
+          "property_id_hex": "STATIC_FACTORY_SPEC",
+          "property_id_dec": 0,
+          "data_type": "FLOAT",
+          "is_realtime": false,
+          "update_type": "STATIC",
+          "unit": "kWh",
+          "current_value": 62.0,
+          "range": { "min": 60.0, "max": 65.0, "step": 0.1 },
+          "notes": "Spesifikasi baterai Lithium Iron Phosphate (LFP) Jaecoo J5."
+        },
+        {
+          "name": "Status Pengisian Daya Cepat (DC Fast Charging Status)",
+          "key": "fast_charging_status",
+          "property_id_hex": "0x214012d8",
+          "property_id_dec": 557847256,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 0,
+          "current_label": "NO_CHARGING",
+          "options": [
+            { "value": 0, "code": "NO_CHARGING", "label": "Tidak Mengisi", "description": "Port DC tidak terhubung / standby" },
+            { "value": 1, "code": "PARKING_CHARGING", "label": "Sedang Mengisi DC", "description": "Pengisian daya cepat CCS2 aktif" },
+            { "value": 2, "code": "CHARGE_COMPLETE", "label": "Pengisian Selesai", "description": "Baterai telah terisi penuh" },
+            { "value": 3, "code": "CHARGE_ABORT", "label": "Pengisian Terputus", "description": "Pengisian dihentikan oleh pengguna atau stasiun SPKLU" }
+          ],
+          "notes": "CarNewEnergy$FastPackChargingSts."
+        },
+        {
+          "name": "Status Fitur V2L (Vehicle to Load)",
+          "key": "v2l_status",
+          "property_id_hex": "0x214012d9",
+          "property_id_dec": 557847257,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 0,
+          "current_label": "OFF",
+          "options": [
+            { "value": 0, "code": "OFF", "label": "Mati (OFF)", "description": "Penyaluran daya keluar nonaktif" },
+            { "value": 1, "code": "ON", "label": "Aktif (ON / Discharging)", "description": "Menyuplai listrik AC 220V hingga 3.3 kW ke perangkat eksternal" }
+          ],
+          "notes": "CarNewEnergy$V2LFunctionSts."
+        }
+      ]
+    },
+    {
+      "category_name": "Sistem Tekanan Ban (TPMS 4-Roda)",
+      "category_id": "tpms",
+      "properties": [
+        {
+          "name": "Tekanan Ban Depan Kiri (FL Pressure)",
+          "key": "tpms_fl_psi",
+          "property_id_hex": "0x17600309",
+          "property_id_dec": 392168201,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "PSI",
+          "current_value": 29.0,
+          "range": { "min": 0.0, "max": 60.0, "step": 0.1 },
+          "notes": "Area 1. Standar optimal berkendara: 30.0 - 33.0 PSI (207 - 228 kPa)."
+        },
+        {
+          "name": "Tekanan Ban Depan Kanan (FR Pressure)",
+          "key": "tpms_fr_psi",
+          "property_id_hex": "0x17600309",
+          "property_id_dec": 392168201,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "PSI",
+          "current_value": 29.0,
+          "range": { "min": 0.0, "max": 60.0, "step": 0.1 },
+          "notes": "Area 2. Standar optimal: 30.0 - 33.0 PSI."
+        },
+        {
+          "name": "Tekanan Ban Belakang Kiri (RL Pressure)",
+          "key": "tpms_rl_psi",
+          "property_id_hex": "0x17600309",
+          "property_id_dec": 392168201,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "PSI",
+          "current_value": 29.0,
+          "range": { "min": 0.0, "max": 60.0, "step": 0.1 },
+          "notes": "Area 4. Standar optimal: 30.0 - 33.0 PSI."
+        },
+        {
+          "name": "Tekanan Ban Belakang Kanan (RR Pressure)",
+          "key": "tpms_rr_psi",
+          "property_id_hex": "0x17600309",
+          "property_id_dec": 392168201,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "PSI",
+          "current_value": 29.0,
+          "range": { "min": 0.0, "max": 60.0, "step": 0.1 },
+          "notes": "Area 8. Standar optimal: 30.0 - 33.0 PSI."
+        },
+        {
+          "name": "Peringatan Sistem TPMS (TPMS Warning Status)",
+          "key": "tpms_warning_status",
+          "property_id_hex": "0x2140131a",
+          "property_id_dec": 557847322,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 0,
+          "current_label": "NO_WARNING",
+          "options": [
+            { "value": 0, "code": "NO_WARNING", "label": "Normal (Aman)", "description": "Tekanan keempat ban dalam rentang aman" },
+            { "value": 1, "code": "WARNING", "label": "Peringatan Tekanan", "description": "Tekanan ban di bawah atau di atas batas aman" },
+            { "value": 4, "code": "CRITICAL_PUNCTURE", "label": "Bocor Cepat / Kritis", "description": "Terdeteksi penurunan tekanan ban secara mendadak" },
+            { "value": 16, "code": "SYSTEM_ERROR", "label": "Sensor Error", "description": "Gangguan komunikasi sensor nirkabel TPMS" }
+          ],
+          "notes": "CarBasicInfo$PressureWarningSts."
+        }
+      ]
+    },
+    {
+      "category_name": "Kabin & Kontrol Iklim (HVAC)",
+      "category_id": "hvac_climate",
+      "properties": [
+        {
+          "name": "Status Kompresor AC",
+          "key": "ac_compressor_on",
+          "property_id_hex": "0x214012ad",
+          "property_id_dec": 557847213,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "POLLING_1S",
+          "unit": "enum",
+          "current_value": 0,
+          "current_label": "OFF",
+          "options": [
+            { "value": 0, "code": "OFF", "label": "Mati (Compressor OFF)", "description": "Kompresor AC mati / blower kipas saja" },
+            { "value": 1, "code": "ON", "label": "Hidup (Compressor ON)", "description": "Sistem pendingin AC aktif" }
+          ],
+          "notes": "Chery CAN 0x214012ad. Disinkronkan setiap 1 detik di background worker."
+        },
+        {
+          "name": "Kecepatan Kipas Blower (Fan Speed)",
+          "key": "fan_speed_level",
+          "property_id_hex": "0x214012a8",
+          "property_id_dec": 557847208,
+          "data_type": "INT",
+          "is_realtime": true,
+          "update_type": "POLLING_1S",
+          "unit": "level",
+          "current_value": 0,
+          "range": { "min": 0, "max": 10, "step": 1 },
+          "notes": "0 = Blower OFF, 1 sampai 10 = Level hembusan angin."
+        },
+        {
+          "name": "Set Temperatur Pengemudi (Target Temp Driver)",
+          "key": "driver_target_temp_c",
+          "property_id_hex": "0x21401219",
+          "property_id_dec": 557847065,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "POLLING_1S",
+          "unit": "°C",
+          "current_value": 25.0,
+          "range": { "min": 16.0, "max": 32.0, "step": 0.5 },
+          "notes": "Temperatur target AC sisi pengemudi."
+        },
+        {
+          "name": "Suhu Aktual Kabin (Cabin Ambient Temp)",
+          "key": "cabin_ambient_temp_c",
+          "property_id_hex": "0x21401227",
+          "property_id_dec": 557847079,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "POLLING_1S",
+          "unit": "°C",
+          "current_value": 26.0,
+          "range": { "min": -20.0, "max": 60.0, "step": 0.5 },
+          "notes": "Sensor termal suhu interior kabin kendaraan."
+        },
+        {
+          "name": "Sirkulasi Udara (Air Recirculation Mode)",
+          "key": "air_recirculation",
+          "property_id_hex": "0x214012b4",
+          "property_id_dec": 557847220,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "POLLING_1S",
+          "unit": "enum",
+          "current_value": 1,
+          "current_label": "RECIRCULATION",
+          "options": [
+            { "value": 0, "code": "FRESH_AIR", "label": "Udara Luar (Fresh Air)", "description": "Mengambil udara segar dari luar mobil" },
+            { "value": 1, "code": "RECIRCULATION", "label": "Sirkulasi Dalam", "description": "Menutup katup luar untuk mempercepat pendinginan" }
+          ],
+          "notes": "CarHvac circulation mode."
+        },
+        {
+          "name": "Pemanas Kursi Depan (Seat Heating)",
+          "key": "seat_heating_level",
+          "property_id_hex": "0x21401282",
+          "property_id_dec": 557847170,
+          "data_type": "ENUM",
+          "is_realtime": false,
+          "update_type": "POLLING_1S",
+          "unit": "enum",
+          "current_value": 0,
+          "current_label": "OFF",
+          "options": [
+            { "value": 0, "code": "OFF", "label": "Mati (OFF)", "description": "Pemanas jok nonaktif" },
+            { "value": 1, "code": "LEVEL_1", "label": "Level 1 (Hangat Rendah)", "description": "Pemanasan ringan" },
+            { "value": 2, "code": "LEVEL_2", "label": "Level 2 (Hangat Sedang)", "description": "Pemanasan sedang" },
+            { "value": 3, "code": "LEVEL_3", "label": "Level 3 (Hangat Maksimal)", "description": "Pemanasan maksimal" }
+          ],
+          "notes": "CarHvac$SeatHeatSts."
+        },
+        {
+          "name": "Ventilasi Kursi Depan (Seat Ventilation)",
+          "key": "seat_ventilation_level",
+          "property_id_hex": "0x21401283",
+          "property_id_dec": 557847171,
+          "data_type": "ENUM",
+          "is_realtime": false,
+          "update_type": "POLLING_1S",
+          "unit": "enum",
+          "current_value": 0,
+          "current_label": "OFF",
+          "options": [
+            { "value": 0, "code": "OFF", "label": "Mati (OFF)", "description": "Kipas hembusan jok nonaktif" },
+            { "value": 1, "code": "LEVEL_1", "label": "Level 1 (Sejuk Rendah)", "description": "Hembusan angin sejuk level 1" },
+            { "value": 2, "code": "LEVEL_2", "label": "Level 2 (Sejuk Sedang)", "description": "Hembusan angin sejuk level 2" },
+            { "value": 3, "code": "LEVEL_3", "label": "Level 3 (Sejuk Maksimal)", "description": "Hembusan angin sejuk level 3" }
+          ],
+          "notes": "CarHvac$SeatVentilationSts."
+        }
+      ]
+    },
+    {
+      "category_name": "Pintu, Jendela, Kap & Bagasi",
+      "category_id": "body_doors",
+      "properties": [
+        {
+          "name": "Pintu Pengemudi Depan Kiri (FL Door)",
+          "key": "door_fl_open",
+          "property_id_hex": "0x16200b00",
+          "property_id_dec": 371198720,
+          "data_type": "BOOLEAN",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "boolean",
+          "current_value": false,
+          "options": [
+            { "value": false, "code": "CLOSED", "label": "Tertutup", "description": "Pintu rapat terkunci/tertutup" },
+            { "value": true, "code": "OPEN", "label": "Terbuka", "description": "Pintu terbuka" }
+          ],
+          "notes": "AOSP DOOR_POS Area 1."
+        },
+        {
+          "name": "Pintu Penumpang Depan Kanan (FR Door)",
+          "key": "door_fr_open",
+          "property_id_hex": "0x16200b00",
+          "property_id_dec": 371198720,
+          "data_type": "BOOLEAN",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "boolean",
+          "current_value": false,
+          "options": [
+            { "value": false, "code": "CLOSED", "label": "Tertutup", "description": "Pintu rapat tertutup" },
+            { "value": true, "code": "OPEN", "label": "Terbuka", "description": "Pintu terbuka" }
+          ],
+          "notes": "AOSP DOOR_POS Area 2."
+        },
+        {
+          "name": "Pintu Belakang Kiri (RL Door)",
+          "key": "door_rl_open",
+          "property_id_hex": "0x16200b00",
+          "property_id_dec": 371198720,
+          "data_type": "BOOLEAN",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "boolean",
+          "current_value": false,
+          "options": [
+            { "value": false, "code": "CLOSED", "label": "Tertutup", "description": "Pintu rapat tertutup" },
+            { "value": true, "code": "OPEN", "label": "Terbuka", "description": "Pintu terbuka" }
+          ],
+          "notes": "AOSP DOOR_POS Area 4."
+        },
+        {
+          "name": "Pintu Belakang Kanan (RR Door)",
+          "key": "door_rr_open",
+          "property_id_hex": "0x16200b00",
+          "property_id_dec": 371198720,
+          "data_type": "BOOLEAN",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "boolean",
+          "current_value": false,
+          "options": [
+            { "value": false, "code": "CLOSED", "label": "Tertutup", "description": "Pintu rapat tertutup" },
+            { "value": true, "code": "OPEN", "label": "Terbuka", "description": "Pintu terbuka" }
+          ],
+          "notes": "AOSP DOOR_POS Area 8."
+        },
+        {
+          "name": "Pintu Bagasi Belakang (Tailgate / Trunk)",
+          "key": "trunk_open",
+          "property_id_hex": "0x16200b00",
+          "property_id_dec": 371198720,
+          "data_type": "BOOLEAN",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "boolean",
+          "current_value": false,
+          "options": [
+            { "value": false, "code": "CLOSED", "label": "Tertutup", "description": "Pintu bagasi tertutup rapat" },
+            { "value": true, "code": "OPEN", "label": "Terbuka", "description": "Pintu bagasi terbuka / terbuka elektrik" }
+          ],
+          "notes": "AOSP DOOR_POS Area 16."
+        },
+        {
+          "name": "Kap Mesin Depan (Hood / Frunk)",
+          "key": "hood_open",
+          "property_id_hex": "0x16200b00",
+          "property_id_dec": 371198720,
+          "data_type": "BOOLEAN",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "boolean",
+          "current_value": false,
+          "options": [
+            { "value": false, "code": "CLOSED", "label": "Tertutup", "description": "Kap depan terkunci rapat" },
+            { "value": true, "code": "OPEN", "label": "Terbuka", "description": "Kap depan tidak terkunci" }
+          ],
+          "notes": "AOSP DOOR_POS Area 32."
+        }
+      ]
+    },
+    {
+      "category_name": "Pencahayaan & Visibilitas",
+      "category_id": "lighting",
+      "properties": [
+        {
+          "name": "Lampu Utama (Headlight Status)",
+          "key": "headlamp_mode",
+          "property_id_hex": "0x21401340",
+          "property_id_dec": 557847360,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 1,
+          "current_label": "AUTO",
+          "options": [
+            { "value": 0, "code": "OFF", "label": "Mati (OFF)", "description": "Lampu utama dimatikan" },
+            { "value": 1, "code": "AUTO", "label": "Otomatis (AUTO)", "description": "Sensor mendeteksi kegelapan dan menyalakan lampu otomatis" },
+            { "value": 2, "code": "PARKING", "label": "Lampu Senja / Kota", "description": "Lampu posisi kecil aktif" },
+            { "value": 3, "code": "LOW_BEAM", "label": "Lampu Dekat (Low Beam)", "description": "Lampu utama dekat menyala terus menerus" },
+            { "value": 4, "code": "HIGH_BEAM", "label": "Lampu Jauh (High Beam)", "description": "Lampu tembak / sorot jarak jauh aktif" }
+          ],
+          "notes": "CarLamp headlamp mode."
+        },
+        {
+          "name": "Lampu Sinyal Belok / Sen (Turn Signal)",
+          "key": "turn_signal_state",
+          "property_id_hex": "0x11400408",
+          "property_id_dec": 289408008,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 0,
+          "current_label": "NONE",
+          "options": [
+            { "value": 0, "code": "NONE", "label": "Mati / Netral (OFF)", "description": "Tuas sinyal belok berada di posisi tengah" },
+            { "value": 1, "code": "RIGHT", "label": "Sen Kanan (Right Turn)", "description": "Lampu sein kanan aktif berkedip (Panah kanan hijau)" },
+            { "value": 2, "code": "LEFT", "label": "Sen Kiri (Left Turn)", "description": "Lampu sein kiri aktif berkedip (Panah kiri hijau)" }
+          ],
+          "notes": "AOSP TURN_SIGNAL_STATE (0x11400408 / 0x11400e08) & CAN ID 0x48F (ID_ADAS_TURNSW_HMI_INDICATOR_48F)."
+        },
+        {
+          "name": "Lampu Darurat / Hazard (Hazard Warning Lights)",
+          "key": "hazard_lights_state",
+          "property_id_hex": "0x11400e03",
+          "property_id_dec": 289410563,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 0,
+          "current_label": "OFF",
+          "options": [
+            { "value": 0, "code": "OFF", "label": "Mati (OFF)", "description": "Lampu hazard tidak aktif" },
+            { "value": 1, "code": "ON", "label": "Aktif (ON)", "description": "Lampu sen kiri dan kanan berkedip bersamaan" }
+          ],
+          "notes": "AOSP HAZARD_LIGHTS_STATE (0x11400e03) / HAZARD_LIGHTS_SWITCH (0x11400e13) & CAN ID 0x391 (ID_HAZARDLIGHTSW_391)."
+        },
+        {
+          "name": "Lampu Suasana Interior (Ambient Light Color)",
+          "key": "ambient_light_color",
+          "property_id_hex": "0x21401341",
+          "property_id_dec": 557847361,
+          "data_type": "ENUM",
+          "is_realtime": false,
+          "update_type": "STATIC",
+          "unit": "palette_index",
+          "current_value": 24,
+          "range": { "min": 1, "max": 64, "step": 1 },
+          "notes": "Pilihan 64 warna LED dinamis pada dasbor dan pintu (CarAmblight$TheaterDimmingColor64)."
+        },
+        {
+          "name": "Tingkat Kecerahan Ambient Light",
+          "key": "ambient_light_brightness",
+          "property_id_hex": "0x21401343",
+          "property_id_dec": 557847363,
+          "data_type": "INT",
+          "is_realtime": false,
+          "update_type": "STATIC",
+          "unit": "level",
+          "current_value": 3,
+          "range": { "min": 1, "max": 5, "step": 1 },
+          "notes": "CarAmblight$BrightnessSts Level 1 sampai 5."
+        }
+      ]
+    }
+  ],
+  "emulator_mock_profile": {
+    "description": "Profil konfigurasi bawaan untuk emulator Android Studio atau pengujian offline",
+    "speed_simulation_curve_kmh": [0, 15, 32, 48, 65, 80, 60, 40, 20, 0],
+    "default_gear": 1,
+    "default_drive_mode": 1,
+    "default_soc_percent": 59.0,
+    "default_range_km": 272,
+    "default_odometer_km": 1842.0,
+    "default_tpms_psi": {
+      "fl": 29.0,
+      "fr": 29.0,
+      "rl": 29.0,
+      "rr": 29.0
+    },
+    "default_hvac": {
+      "is_ac_on": false,
+      "fan_speed": 0,
+      "set_temp_c": 25.0,
+      "cabin_temp_c": 26.0
+    },
+    "default_turn_signal": "NONE",
+    "default_hazard_lights": false
+  }
+}

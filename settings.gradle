@@ -1,0 +1,3 @@
+rootProject.name = 'J5Evo Carlink'
+
+include 'app'

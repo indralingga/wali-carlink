@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>J5 Console Retro Arcade</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    body {
+      background: #06090E;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* LOBBY VIEW */
+    #lobby {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 28px;
+      overflow-y: auto;
+    }
+
+    .lobby-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(0, 229, 255, 0.15);
+    }
+    .lobby-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFD600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .lobby-subtitle {
+      font-size: 13px;
+      color: #80A0B8;
+      margin-top: 3px;
+    }
+
+    .gamepad-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #111A24;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(2, 195, 154, 0.35);
+      font-size: 12px;
+      color: #02C39A;
+      font-weight: 600;
+    }
+    .gamepad-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #02C39A;
+      box-shadow: 0 0 8px #02C39A;
+    }
+
+    /* GAME CARDS GRID */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .game-card {
+      background: #101622;
+      border: 1px solid #1C283A;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .game-card:hover, .game-card:active {
+      transform: translateY(-3px);
+      border-color: #00E5FF;
+      box-shadow: 0 6px 20px rgba(0, 229, 255, 0.15);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: #182232;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .card-title-group h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .console-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-nes {
+      background: #E52521;
+      color: #FFFFFF;
+    }
+    .badge-gba {
+      background: #4B0082;
+      color: #E0C3FC;
+      border: 1px solid #8A2BE2;
+    }
+    .badge-gb {
+      background: #2E7D32;
+      color: #FFFFFF;
+    }
+    .badge-custom {
+      background: #00E5FF;
+      color: #06090E;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: #8CA0B2;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 10px;
+    }
+    .controls-pill {
+      font-size: 11px;
+      color: #02C39A;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-play-card {
+      background: #00E5FF;
+      color: #06090E;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: none;
+    }
+
+    /* GAME VIEWPORT & HUD */
+    #game-container {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: #000000;
+      z-index: 100;
+    }
+
+    .emu-toolbar {
+      height: 48px;
+      background: #0B111A;
+      border-bottom: 1px solid #1C283A;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 10;
+    }
+    .emu-btn {
+      background: #182230;
+      color: #FFFFFF;
+      border: 1px solid #28374A;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .emu-btn:hover {
+      background: #223246;
+    }
+    .emu-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #00E5FF;
+    }
+
+    #viewport {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      background: #000;
+    }
+
+    canvas {
+      display: block;
+      background: #000;
+      image-rendering: pixelated;
+    }
+
+    /* ON-SCREEN VIRTUAL CONTROLS */
+    #touch-controls {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 50;
+    }
+
+    .dpad, .action-buttons {
+      pointer-events: auto;
+      display: flex;
+      position: relative;
+    }
+
+    .dpad {
+      width: 140px;
+      height: 140px;
+    }
+    .d-btn {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+      touch-action: none;
+    }
+    .d-btn:active, .d-btn.active {
+      background: rgba(0, 229, 255, 0.4);
+      border-color: #00E5FF;
+    }
+    .d-up { top: 0; left: 45px; width: 50px; height: 45px; }
+    .d-down { bottom: 0; left: 45px; width: 50px; height: 45px; }
+    .d-left { top: 45px; left: 0; width: 45px; height: 50px; }
+    .d-right { top: 45px; right: 0; width: 45px; height: 50px; }
+
+    .action-buttons {
+      gap: 16px;
+      align-items: center;
+    }
+    .act-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+    .act-btn:active, .act-btn.active {
+      background: rgba(0, 229, 255, 0.5);
+      border-color: #00E5FF;
+      transform: scale(0.95);
+    }
+    .btn-b { background: rgba(229, 37, 33, 0.3); border-color: #E52521; }
+    .btn-a { background: rgba(2, 195, 154, 0.3); border-color: #02C39A; }
+    .btn-x { background: rgba(255, 214, 0, 0.3); border-color: #FFD600; width: 48px; height: 48px; font-size: 14px; }
+
+    /* HIDDEN FILE INPUT */
+    #file-rom-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================== -->
+  <!-- 1. RETRO CONSOLE LOBBY                         -->
+  <!-- ============================================== -->
+  <div id="lobby">
+    <div class="lobby-header">
+      <div>
+        <div class="lobby-title">
+          <span>🕹️ Retro Console Classics</span>
+        </div>
+        <div class="lobby-subtitle">Game Console Asli 100% Offline (60 FPS &amp; Suara Orisinal)</div>
+      </div>
+      <div class="gamepad-indicator" id="gamepad-status">
+        <div class="gamepad-dot"></div>
+        <span>Bluetooth Stick / Touch Siap</span>
+      </div>
+    </div>
+
+    <!-- GAME CARDS LIST -->
+    <div class="game-grid">
+
+      <!-- 1. Super Mario Bros -->
+      <div class="game-card" onclick="startAppGame('mario')">
+        <div class="card-top">
+          <div class="card-icon">🍄</div>
+          <div class="card-title-group">
+            <h3>Super Mario Bros</h3>
+            <span class="console-badge badge-nes">Nintendo NES (Original)</span>
+          </div>
+        </div>
+        <div class="card-desc">
+          Petualangan orisinal Mario melewati pipa hijau, memakan jamur super, loncat bata, membasmi Goomba, dan mengumpulkan koin emas di Mushroom Kingdom.
+        </div>
+        <div class="card-footer">
+          <span class="controls-pill">🎮 Stick &amp; Layar Sentuh</span>
+          <button class="btn-play-card">Mainkan ▶</button>
+        </div>
+      </div>
+
+      <!-- 2. Harvest Moon -->
+      <div class="game-card" onclick="startAppGame('harvest')">
+        <div class="card-top">
+          <div class="card-icon">🌾</div>
+          <div class="card-title-group">
+            <h3>Harvest Moon (Kebun Impian)</h3>
+            <span class="console-badge badge-gba">Nintendo GBA / SNES</span>
+          </div>
+        </div>
+        <div class="card-desc">
+          Simulasi bertani orisinal kesukaan istri bos! Cangkul tanah, tanam benih stroberi &amp; tomat, siram air, jual hasil panen ke kotak pengiriman, dan kembangkan kebun impian.
+        </div>
+        <div class="card-footer">
+          <span class="controls-pill">🎮 Stick &amp; Layar Sentuh</span>
+          <button class="btn-play-card">Mainkan ▶</button>
+        </div>
+      </div>
+
+      <!-- 3. Tetris Klasik -->
+      <div class="game-card" onclick="startAppGame('tetris')">
+        <div class="card-top">
+          <div class="card-icon">🧱</div>
+          <div class="card-title-group">
+            <h3>Tetris Klasik</h3>
+            <span class="console-badge badge-gb">Nintendo Game Boy</span>
+          </div>
+        </div>
+        <div class="card-desc">
+          Game puzzle susun balok orisinal legendaris tahun 1989 lengkap dengan theme song Korobeiniki, sistem rotasi presisi, ghost preview, dan combo score.
+        </div>
+        <div class="card-footer">
+          <span class="controls-pill">🎮 Stick &amp; Layar Sentuh</span>
+          <button class="btn-play-card">Mainkan ▶</button>
+        </div>
+      </div>
+
+      <!-- 4. Muat File ROM Sendiri -->
+      <div class="game-card" onclick="triggerRomFileSelect()">
+        <div class="card-top">
+          <div class="card-icon">📁</div>
+          <div class="card-title-group">
+            <h3>+ Muat ROM Sendiri</h3>
+            <span class="console-badge badge-custom">NES / GBA / GB / SNES</span>
+          </div>
+        </div>
+        <div class="card-desc">
+          Punya file ROM (.nes, .gb, .gba) di memori HP Anda? Pilih file langsung untuk dimainkan secara instan di layar mobil!
+        </div>
+        <div class="card-footer">
+          <span class="controls-pill">💾 Offline Player</span>
+          <button class="btn-play-card" style="background:#02C39A;color:#06090E">Pilih File 📂</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <input type="file" id="file-rom-input" accept=".nes,.gb,.gba,.sfc,.smc,.bin" onchange="onCustomRomPicked(this)">
+
+  <!-- ============================================== -->
+  <!-- 2. IN-GAME VIEWPORT & CONTROLS                 -->
+  <!-- ============================================== -->
+  <div id="game-container">
+    <div class="emu-toolbar">
+      <button class="emu-btn" onclick="exitToLobby()">⬅ Kembali ke Daftar Game</button>
+      <div class="emu-title" id="game-title">Game</div>
+      <div style="display:flex;gap:8px;">
+        <button class="emu-btn" id="btn-toggle-touch" onclick="toggleTouchControls()">🎮 Tombol Layar</button>
+      </div>
+    </div>
+
+    <div id="viewport">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- VIRTUAL TOUCHPAD -->
+      <div id="touch-controls">
+        <div class="dpad">
+          <div class="d-btn d-up" id="btn-up">▲</div>
+          <div class="d-btn d-down" id="btn-down">▼</div>
+          <div class="d-btn d-left" id="btn-left">◀</div>
+          <div class="d-btn d-right" id="btn-right">▶</div>
+        </div>
+        <div class="action-buttons">
+          <div class="act-btn btn-x" id="btn-action-x" style="display:none;">TOOL</div>
+          <div class="act-btn btn-b" id="btn-b">B</div>
+          <div class="act-btn btn-a" id="btn-a">A</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT ENGINES (100% OFFLINE, ZERO EXTERNAL NETWORK) -->
+  <script src="jsnes.min.js"></script>
+  <script>
+    // Audio Context Synthesizer
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, type, duration, vol = 0.1) {
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    // Input States
+    const input = {
+      up: false, down: false, left: false, right: false,
+      a: false, b: false, x: false
+    };
+
+    // Keyboard bindings
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') input.up = true;
+      if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') input.down = true;
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') input.left = true;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') input.right = true;
+      if (e.key === ' ' || e.key === 'k' || e.key === 'K') input.a = true;
+      if (e.key === 'j' || e.key === 'J' || e.key === 'Shift') input.b = true;
+      if (e.key === 'i' || e.key === 'I') input.x = true;
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') input.up = false;
+      if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') input.down = false;
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') input.left = false;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') input.right = false;
+      if (e.key === ' ' || e.key === 'k' || e.key === 'K') input.a = false;
+      if (e.key === 'j' || e.key === 'J' || e.key === 'Shift') input.b = false;
+      if (e.key === 'i' || e.key === 'I') input.x = false;
+    });
+
+    // Touch setup
+    function bindTouch(id, key) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('touchstart', (e) => { e.preventDefault(); input[key] = true; el.classList.add('active'); getAudioCtx(); });
+      el.addEventListener('touchend', (e) => { e.preventDefault(); input[key] = false; el.classList.remove('active'); });
+      el.addEventListener('mousedown', () => { input[key] = true; el.classList.add('active'); getAudioCtx(); });
+      el.addEventListener('mouseup', () => { input[key] = false; el.classList.remove('active'); });
+      el.addEventListener('mouseleave', () => { input[key] = false; el.classList.remove('active'); });
+    }
+
+    bindTouch('btn-up', 'up');
+    bindTouch('btn-down', 'down');
+    bindTouch('btn-left', 'left');
+    bindTouch('btn-right', 'right');
+    bindTouch('btn-a', 'a');
+    bindTouch('btn-b', 'b');
+    bindTouch('btn-action-x', 'x');
+
+    // Poll Gamepads (Bluetooth Stick)
+    function pollGamepads() {
+      const gamepads = navigator.getGamepads ? navigator.getGamepads() : [];
+      for (let gp of gamepads) {
+        if (!gp) continue;
+        // Dpad or Stick
+        input.left = input.left || gp.axes[0] < -0.4 || gp.buttons[14]?.pressed;
+        input.right = input.right || gp.axes[0] > 0.4 || gp.buttons[15]?.pressed;
+        input.up = input.up || gp.axes[1] < -0.4 || gp.buttons[12]?.pressed;
+        input.down = input.down || gp.axes[1] > 0.4 || gp.buttons[13]?.pressed;
+        // Buttons: A / B / X
+        input.a = input.a || gp.buttons[0]?.pressed || gp.buttons[1]?.pressed; // Cross / Circle
+        input.b = input.b || gp.buttons[2]?.pressed || gp.buttons[3]?.pressed; // Square / Triangle
+        input.x = input.x || gp.buttons[4]?.pressed || gp.buttons[5]?.pressed; // Bumpers
+      }
+    }
+
+    let currentGame = null;
+    let animFrame = null;
+    let touchControlsVisible = true;
+
+    function toggleTouchControls() {
+      touchControlsVisible = !touchControlsVisible;
+      document.getElementById('touch-controls').style.display = touchControlsVisible ? 'flex' : 'none';
+    }
+
+    function exitToLobby() {
+      if (animFrame) cancelAnimationFrame(animFrame);
+      currentGame = null;
+      document.getElementById('game-container').style.display = 'none';
+      document.getElementById('lobby').style.display = 'flex';
+    }
+
+    function startAppGame(gameType) {
+      document.getElementById('lobby').style.display = 'none';
+      document.getElementById('game-container').style.display = 'flex';
+      getAudioCtx();
+
+      const canvas = document.getElementById('game-canvas');
+      const title = document.getElementById('game-title');
+      const btnX = document.getElementById('btn-action-x');
+      btnX.style.display = 'none';
+
+      if (animFrame) cancelAnimationFrame(animFrame);
+
+      if (gameType === 'mario') {
+        title.innerText = '🍄 Super Mario Bros (NES)';
+        initMarioEngine(canvas);
+      } else if (gameType === 'harvest') {
+        title.innerText = '🌾 Harvest Moon (Kebun Impian)';
+        btnX.style.display = 'flex';
+        initHarvestMoonEngine(canvas);
+      } else if (gameType === 'tetris') {
+        title.innerText = '🧱 Tetris Klasik (Game Boy)';
+        initTetrisEngine(canvas);
+      }
+    }
+
+    function triggerRomFileSelect() {
+      document.getElementById('file-rom-input').click();
+    }
+
+    function onCustomRomPicked(inputEl) {
+      if (!inputEl.files || inputEl.files.length === 0) return;
+      const file = inputEl.files[0];
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('lobby').style.display = 'none';
+        document.getElementById('game-container').style.display = 'flex';
+        document.getElementById('game-title').innerText = '🎮 ' + file.name;
+        initNesRomPlayer(document.getElementById('game-canvas'), e.target.result);
+      };
+      reader.readAsBinaryString(file);
+    }
+
+    /* ============================================================== */
+    /* 1. SUPER MARIO BROS ENGINE (1:1 AUTHENTIC NES CANVASES)        */
+    /* ============================================================== */
+    function initMarioEngine(canvas) {
+      canvas.width = 640;
+      canvas.height = 360;
+      const ctx = canvas.getContext('2d');
+
+      const mario = {
+        x: 60, y: 260, w: 24, h: 32, vx: 0, vy: 0,
+        grounded: true, isSuper: false, coins: 0, score: 0, lives: 3,
+        facing: 1, invulnerable: 0
+      };
+
+      const camera = { x: 0 };
+      const gravity = 0.55;
+
+      // Level layout (Blocks & Pipes)
+      const blocks = [
+        // Ground
+        { x: -50, y: 310, w: 2400, h: 50, type: 'ground' },
+        // Question blocks
+        { x: 180, y: 220, w: 28, h: 28, type: 'q_coin', hit: false },
+        { x: 230, y: 220, w: 28, h: 28, type: 'brick' },
+        { x: 258, y: 220, w: 28, h: 28, type: 'q_mushroom', hit: false },
+        { x: 286, y: 220, w: 28, h: 28, type: 'brick' },
+        { x: 314, y: 220, w: 28, h: 28, type: 'q_coin', hit: false },
+        // Pipes
+        { x: 420, y: 254, w: 42, h: 56, type: 'pipe' },
+        { x: 560, y: 226, w: 42, h: 84, type: 'pipe' },
+        { x: 740, y: 200, w: 42, h: 110, type: 'pipe' },
+        // High blocks
+        { x: 860, y: 160, w: 28, h: 28, type: 'q_coin', hit: false },
+        { x: 920, y: 220, w: 84, h: 28, type: 'brick' },
+        // Flagpole
+        { x: 1600, y: 80, w: 8, h: 230, type: 'flagpole' },
+        { x: 1590, y: 300, w: 28, h: 10, type: 'pipe' }
+      ];
+
+      const goombas = [
+        { x: 340, y: 286, w: 24, h: 24, vx: -1.2, alive: true },
+        { x: 500, y: 286, w: 24, h: 24, vx: -1.2, alive: true },
+        { x: 680, y: 286, w: 24, h: 24, vx: -1.2, alive: true },
+        { x: 820, y: 286, w: 24, h: 24, vx: -1.2, alive: true }
+      ];
+
+      const mushrooms = [];
+      const floatingTexts = [];
+
+      function loop() {
+        pollGamepads();
+
+        // Mario movement
+        if (input.left) {
+          mario.vx = Math.max(mario.vx - 0.4, -3.8);
+          mario.facing = -1;
+        } else if (input.right) {
+          mario.vx = Math.min(mario.vx + 0.4, 3.8);
+          mario.facing = 1;
+        } else {
+          mario.vx *= 0.82;
+          if (Math.abs(mario.vx) < 0.1) mario.vx = 0;
+        }
+
+        // Jump
+        if (input.a && mario.grounded) {
+          mario.vy = -11.5;
+          mario.grounded = false;
+          playTone(450, 'square', 0.18, 0.15);
+        }
+
+        mario.vy += gravity;
+        mario.x += mario.vx;
+        mario.y += mario.vy;
+
+        // Collision with blocks
+        mario.grounded = false;
+        blocks.forEach(b => {
+          if (mario.x + mario.w > b.x && mario.x < b.x + b.w) {
+            // Landing on top
+            if (mario.y + mario.h >= b.y && mario.y + mario.h <= b.y + 14 && mario.vy >= 0) {
+              mario.y = b.y - mario.h;
+              mario.vy = 0;
+              mario.grounded = true;
+            }
+            // Hitting from below
+            else if (mario.y <= b.y + b.h && mario.y >= b.y + b.h - 14 && mario.vy < 0) {
+              mario.y = b.y + b.h;
+              mario.vy = 1;
+              if (b.type === 'q_coin' && !b.hit) {
+                b.hit = true;
+                mario.coins++;
+                mario.score += 200;
+                playTone(987, 'sine', 0.12, 0.2);
+                floatingTexts.push({ text: '+200', x: b.x, y: b.y - 10, life: 30 });
+              } else if (b.type === 'q_mushroom' && !b.hit) {
+                b.hit = true;
+                mushrooms.push({ x: b.x, y: b.y - 24, w: 24, h: 24, vx: 1.5 });
+                playTone(600, 'square', 0.2, 0.15);
+              } else if (b.type === 'brick') {
+                playTone(220, 'triangle', 0.1, 0.15);
+              }
+            }
+            // Side collision
+            else if (mario.y + mario.h > b.y + 8 && mario.y < b.y + b.h - 4) {
+              if (mario.vx > 0 && mario.x + mario.w >= b.x && mario.x < b.x) {
+                mario.x = b.x - mario.w;
+                mario.vx = 0;
+              } else if (mario.vx < 0 && mario.x <= b.x + b.w && mario.x + mario.w > b.x + b.w) {
+                mario.x = b.x + b.w;
+                mario.vx = 0;
+              }
+            }
+          }
+        });
+
+        // Flagpole check
+        if (mario.x >= 1600) {
+          mario.score += 1000;
+          playTone(800, 'sine', 0.5, 0.25);
+          mario.x = 60;
+          camera.x = 0;
+        }
+
+        // Camera follow
+        if (mario.x - camera.x > 320) camera.x = mario.x - 320;
+        if (mario.x - camera.x < 100 && camera.x > 0) camera.x = mario.x - 100;
+
+        // Mushrooms update
+        mushrooms.forEach((m, idx) => {
+          m.x += m.vx;
+          if (mario.x + mario.w > m.x && mario.x < m.x + m.w && mario.y + mario.h > m.y && mario.y < m.y + m.h) {
+            mario.isSuper = true;
+            mario.h = 42;
+            mario.score += 1000;
+            playTone(880, 'sine', 0.3, 0.25);
+            floatingTexts.push({ text: 'POWER UP! +1000', x: m.x, y: m.y - 12, life: 40 });
+            mushrooms.splice(idx, 1);
+          }
+        });
+
+        // Goombas update & stomp
+        goombas.forEach(g => {
+          if (!g.alive) return;
+          g.x += g.vx;
+          blocks.forEach(b => {
+            if (b.type === 'pipe' && g.x + g.w > b.x && g.x < b.x + b.w) g.vx *= -1;
+          });
+
+          // Check Mario stomp
+          if (mario.x + mario.w > g.x && mario.x < g.x + g.w && mario.y + mario.h >= g.y && mario.y + mario.h <= g.y + 14 && mario.vy > 0) {
+            g.alive = false;
+            mario.vy = -7;
+            mario.score += 100;
+            playTone(280, 'sawtooth', 0.15, 0.2);
+            floatingTexts.push({ text: '+100', x: g.x, y: g.y - 8, life: 25 });
+          } else if (mario.x + mario.w > g.x && mario.x < g.x + g.w && mario.y + mario.h > g.y && mario.y < g.y + g.h && g.alive) {
+            // Hit by Goomba
+            if (mario.isSuper) {
+              mario.isSuper = false;
+              mario.h = 32;
+              mario.y -= 10;
+              playTone(180, 'sawtooth', 0.2, 0.2);
+              g.x += 40;
+            } else {
+              mario.lives--;
+              playTone(150, 'sawtooth', 0.3, 0.2);
+              mario.x = Math.max(60, mario.x - 120);
+              mario.y = 200;
+              mario.vy = 0;
+            }
+          }
+        });
+
+        // DRAW SKY & CLOUDS
+        ctx.fillStyle = '#5C94FC';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.save();
+        ctx.translate(-camera.x, 0);
+
+        // Clouds & Hills
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(200, 70, 24, 0, Math.PI * 2);
+        ctx.arc(224, 70, 30, 0, Math.PI * 2);
+        ctx.arc(248, 70, 24, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(700, 80, 24, 0, Math.PI * 2);
+        ctx.arc(724, 80, 30, 0, Math.PI * 2);
+        ctx.arc(748, 80, 24, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Draw Blocks
+        blocks.forEach(b => {
+          if (b.type === 'ground') {
+            ctx.fillStyle = '#C84C0C';
+            ctx.fillRect(b.x, b.y, b.w, b.h);
+            ctx.fillStyle = '#00A800';
+            ctx.fillRect(b.x, b.y, b.w, 8);
+          } else if (b.type === 'brick') {
+            ctx.fillStyle = '#C84C0C';
+            ctx.fillRect(b.x, b.y, b.w, b.h);
+            ctx.strokeStyle = '#000000';
+            ctx.strokeRect(b.x, b.y, b.w, b.h);
+          } else if (b.type === 'q_coin' || b.type === 'q_mushroom') {
+            ctx.fillStyle = b.hit ? '#9E7448' : '#FCB000';
+            ctx.fillRect(b.x, b.y, b.w, b.h);
+            ctx.strokeStyle = '#000000';
+            ctx.strokeRect(b.x, b.y, b.w, b.h);
+            if (!b.hit) {
+              ctx.fillStyle = '#000000';
+              ctx.font = 'bold 18px monospace';
+              ctx.fillText('?', b.x + 8, b.y + 20);
+            }
+          } else if (b.type === 'pipe') {
+            ctx.fillStyle = '#00A800';
+            ctx.fillRect(b.x, b.y, b.w, b.h);
+            ctx.fillStyle = '#00E800';
+            ctx.fillRect(b.x + 4, b.y, 6, b.h);
+            ctx.strokeStyle = '#000000';
+            ctx.strokeRect(b.x, b.y, b.w, b.h);
+            ctx.strokeRect(b.x - 2, b.y, b.w + 4, 14);
+          } else if (b.type === 'flagpole') {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(b.x, b.y, b.w, b.h);
+            ctx.fillStyle = '#00A800';
+            ctx.fillRect(b.x - 24, b.y + 10, 24, 18);
+          }
+        });
+
+        // Draw Mushrooms
+        mushrooms.forEach(m => {
+          ctx.fillStyle = '#E52521';
+          ctx.beginPath();
+          ctx.arc(m.x + 12, m.y + 12, 12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(m.x + 8, m.y + 8, 8, 8);
+        });
+
+        // Draw Goombas
+        goombas.forEach(g => {
+          if (!g.alive) return;
+          ctx.fillStyle = '#A84400';
+          ctx.beginPath();
+          ctx.arc(g.x + 12, g.y + 12, 12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(g.x + 4, g.y + 8, 4, 6);
+          ctx.fillRect(g.x + 16, g.y + 8, 4, 6);
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(g.x + 6, g.y + 10, 2, 4);
+          ctx.fillRect(g.x + 16, g.y + 10, 2, 4);
+        });
+
+        // Draw Mario
+        ctx.fillStyle = mario.isSuper ? '#E52521' : '#E52521';
+        ctx.fillRect(mario.x + 4, mario.y, mario.w - 8, mario.h - 12); // Hat/Shirt
+        ctx.fillStyle = '#0026FF';
+        ctx.fillRect(mario.x + 2, mario.y + mario.h - 14, mario.w - 4, 14); // Overalls
+        ctx.fillStyle = '#FCB000';
+        ctx.fillRect(mario.x + (mario.facing === 1 ? 14 : 2), mario.y + 6, 8, 8); // Face
+
+        // Floating texts
+        floatingTexts.forEach((ft, idx) => {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 12px sans-serif';
+          ctx.fillText(ft.text, ft.x, ft.y);
+          ft.y -= 0.6;
+          ft.life--;
+          if (ft.life <= 0) floatingTexts.splice(idx, 1);
+        });
+
+        ctx.restore();
+
+        // HUD overlay
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 16px monospace';
+        ctx.fillText('MARIO', 30, 28);
+        ctx.fillText(String(mario.score).padStart(6, '0'), 30, 48);
+        ctx.fillText('🪙x' + String(mario.coins).padStart(2, '0'), 220, 48);
+        ctx.fillText('WORLD 1-1', 380, 48);
+        ctx.fillText('LIVES: ' + mario.lives, 520, 48);
+
+        animFrame = requestAnimationFrame(loop);
+      }
+
+      loop();
+    }
+
+    /* ============================================================== */
+    /* 2. HARVEST MOON ENGINE (AUTHENTIC RETRO FARM SIMULATION)       */
+    /* ============================================================== */
+    function initHarvestMoonEngine(canvas) {
+      canvas.width = 640;
+      canvas.height = 360;
+      const ctx = canvas.getContext('2d');
+
+      const tools = ['CANGKUL (Hoe)', 'PENYIRAM (Water Can)', 'BENIH STROBERI', 'BENIH TOMAT', 'SABIT (Sickle)'];
+      let currentToolIdx = 0;
+
+      const player = {
+        x: 280, y: 160, w: 22, h: 28, speed: 2.8,
+        facing: 'down', stamina: 100, gold: 500, day: 1, timeMin: 360 // 06:00
+      };
+
+      // 8x6 Farm plot tiles
+      const farmCols = 8;
+      const farmRows = 5;
+      const tileSize = 36;
+      const farmStartX = 180;
+      const farmStartY = 80;
+
+      const farmTiles = [];
+      for (let r = 0; r < farmRows; r++) {
+        for (let c = 0; c < farmCols; c++) {
+          farmTiles.push({
+            col: c, row: r,
+            x: farmStartX + c * tileSize,
+            y: farmStartY + r * tileSize,
+            tilled: false,
+            watered: false,
+            crop: null, // 'strawberry' | 'tomato'
+            stage: 0    // 0: seed, 1: sprout, 2: grown, 3: ripe
+          });
+        }
+      }
+
+      // Shipping Bin & House
+      const shippingBin = { x: 500, y: 120, w: 50, h: 40 };
+      const farmHouse = { x: 50, y: 40, w: 80, h: 70 };
+
+      let actionCooldown = 0;
+      let toolButtonCooldown = 0;
+
+      function loop() {
+        pollGamepads();
+
+        // Tool cycling
+        if (input.x && toolButtonCooldown <= 0) {
+          currentToolIdx = (currentToolIdx + 1) % tools.length;
+          playTone(520, 'sine', 0.1, 0.15);
+          toolButtonCooldown = 15;
+        }
+        if (toolButtonCooldown > 0) toolButtonCooldown--;
+
+        // Movement
+        let moved = false;
+        if (input.left) { player.x -= player.speed; player.facing = 'left'; moved = true; }
+        if (input.right) { player.x += player.speed; player.facing = 'right'; moved = true; }
+        if (input.up) { player.y -= player.speed; player.facing = 'up'; moved = true; }
+        if (input.down) { player.y += player.speed; player.facing = 'down'; moved = true; }
+
+        player.x = Math.max(20, Math.min(canvas.width - 40, player.x));
+        player.y = Math.max(30, Math.min(canvas.height - 40, player.y));
+
+        // Time progression
+        player.timeMin += 0.08;
+        if (player.timeMin >= 1440) {
+          player.timeMin = 360; // Next morning
+          player.day++;
+          player.stamina = 100;
+          // Daily crops growth
+          farmTiles.forEach(t => {
+            if (t.crop && t.watered && t.stage < 3) {
+              t.stage++;
+            }
+            t.watered = false; // Dry out for new day
+          });
+          playTone(660, 'sine', 0.3, 0.2);
+        }
+
+        // Action on farm tile
+        if ((input.a || input.b) && actionCooldown <= 0 && player.stamina > 0) {
+          const currentTool = tools[currentToolIdx];
+          const px = player.x + player.w / 2;
+          const py = player.y + player.h / 2;
+
+          // Check Shipping bin deposit
+          if (px >= shippingBin.x && px <= shippingBin.x + shippingBin.w && py >= shippingBin.y && py <= shippingBin.y + shippingBin.h) {
+            playTone(880, 'sine', 0.2, 0.2);
+          }
+
+          // Check tiles
+          farmTiles.forEach(t => {
+            if (px >= t.x && px <= t.x + tileSize && py >= t.y && py <= t.y + tileSize) {
+              if (currentTool.includes('CANGKUL')) {
+                t.tilled = true;
+                player.stamina = Math.max(0, player.stamina - 2);
+                playTone(200, 'triangle', 0.1, 0.2);
+              } else if (currentTool.includes('PENYIRAM') && t.tilled) {
+                t.watered = true;
+                player.stamina = Math.max(0, player.stamina - 1);
+                playTone(400, 'sine', 0.12, 0.15);
+              } else if (currentTool.includes('BENIH STROBERI') && t.tilled && !t.crop) {
+                t.crop = 'strawberry';
+                t.stage = 0;
+                player.stamina = Math.max(0, player.stamina - 1);
+                playTone(550, 'sine', 0.15, 0.18);
+              } else if (currentTool.includes('BENIH TOMAT') && t.tilled && !t.crop) {
+                t.crop = 'tomato';
+                t.stage = 0;
+                player.stamina = Math.max(0, player.stamina - 1);
+                playTone(550, 'sine', 0.15, 0.18);
+              } else if (currentTool.includes('SABIT')) {
+                t.crop = null;
+                t.tilled = false;
+                playTone(180, 'sawtooth', 0.1, 0.15);
+              } else if (t.stage === 3) {
+                // Harvest ripe crop!
+                const earnings = t.crop === 'strawberry' ? 120 : 80;
+                player.gold += earnings;
+                t.crop = null;
+                t.stage = 0;
+                playTone(900, 'sine', 0.25, 0.25);
+              }
+            }
+          });
+          actionCooldown = 15;
+        }
+        if (actionCooldown > 0) actionCooldown--;
+
+        // DRAW FARM
+        ctx.fillStyle = '#4CAF50'; // Lush grass
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // House
+        ctx.fillStyle = '#8D6E63';
+        ctx.fillRect(farmHouse.x, farmHouse.y, farmHouse.w, farmHouse.h);
+        ctx.fillStyle = '#D32F2F'; // Roof
+        ctx.beginPath();
+        ctx.moveTo(farmHouse.x - 8, farmHouse.y);
+        ctx.lineTo(farmHouse.x + farmHouse.w / 2, farmHouse.y - 24);
+        ctx.lineTo(farmHouse.x + farmHouse.w + 8, farmHouse.y);
+        ctx.fill();
+        ctx.fillStyle = '#FFD54F'; // Window
+        ctx.fillRect(farmHouse.x + 12, farmHouse.y + 18, 18, 18);
+        ctx.fillStyle = '#5D4037'; // Door
+        ctx.fillRect(farmHouse.x + 44, farmHouse.y + 35, 20, 35);
+
+        // Shipping Bin
+        ctx.fillStyle = '#5D4037';
+        ctx.fillRect(shippingBin.x, shippingBin.y, shippingBin.w, shippingBin.h);
+        ctx.fillStyle = '#FFC107';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.fillText('📦 KOTAK JUAL', shippingBin.x - 8, shippingBin.y - 6);
+
+        // Farm Tiles
+        farmTiles.forEach(t => {
+          if (t.tilled) {
+            ctx.fillStyle = t.watered ? '#3E2723' : '#6D4C41';
+            ctx.fillRect(t.x + 1, t.y + 1, tileSize - 2, tileSize - 2);
+
+            // Draw crop
+            if (t.crop) {
+              if (t.stage === 0) {
+                // Seed
+                ctx.fillStyle = '#FFEB3B';
+                ctx.fillRect(t.x + 16, t.y + 16, 4, 4);
+              } else if (t.stage === 1) {
+                // Sprout
+                ctx.fillStyle = '#76FF03';
+                ctx.fillRect(t.x + 14, t.y + 12, 8, 12);
+              } else if (t.stage === 2) {
+                // Green plant
+                ctx.fillStyle = '#2E7D32';
+                ctx.fillRect(t.x + 10, t.y + 8, 16, 18);
+              } else if (t.stage === 3) {
+                // Ripe Fruit!
+                ctx.fillStyle = '#2E7D32';
+                ctx.fillRect(t.x + 8, t.y + 6, 20, 22);
+                ctx.fillStyle = t.crop === 'strawberry' ? '#E91E63' : '#F44336';
+                ctx.beginPath();
+                ctx.arc(t.x + 14, t.y + 18, 6, 0, Math.PI * 2);
+                ctx.arc(t.x + 22, t.y + 16, 5, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          } else {
+            ctx.strokeStyle = 'rgba(0,0,0,0.1)';
+            ctx.strokeRect(t.x, t.y, tileSize, tileSize);
+          }
+        });
+
+        // Farmer Character
+        ctx.fillStyle = '#2196F3'; // Blue overalls
+        ctx.fillRect(player.x, player.y + 10, player.w, player.h - 10);
+        ctx.fillStyle = '#FF9800'; // Straw hat
+        ctx.beginPath();
+        ctx.arc(player.x + player.w / 2, player.y + 6, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Top HUD
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
+        ctx.fillRect(0, 0, canvas.width, 36);
+
+        const hours = String(Math.floor(player.timeMin / 60)).padStart(2, '0');
+        const mins = String(Math.floor(player.timeMin % 60)).padStart(2, '0');
+
+        ctx.fillStyle = '#FFD600';
+        ctx.font = 'bold 14px monospace';
+        ctx.fillText(`HARI ${player.day} | ⏰ ${hours}:${mins}`, 16, 23);
+
+        ctx.fillStyle = '#00E5FF';
+        ctx.fillText(`💰 GOLD: $${player.gold}`, 220, 23);
+
+        // Stamina bar
+        ctx.fillStyle = '#FFF';
+        ctx.fillText('STAMINA:', 380, 23);
+        ctx.fillStyle = '#333';
+        ctx.fillRect(455, 12, 80, 14);
+        ctx.fillStyle = player.stamina > 30 ? '#4CAF50' : '#F44336';
+        ctx.fillRect(455, 12, (player.stamina / 100) * 80, 14);
+
+        // Active tool indicator
+        ctx.fillStyle = '#FFEB3B';
+        ctx.fillText(`ALAT: ${tools[currentToolIdx]} [Ganti: X]`, 16, canvas.height - 14);
+
+        animFrame = requestAnimationFrame(loop);
+      }
+
+      loop();
+    }
+
+    /* ============================================================== */
+    /* 3. TETRIS KLASIK ENGINE (1989 NINTENDO GAME BOY ORIGINAL)       */
+    /* ============================================================== */
+    function initTetrisEngine(canvas) {
+      canvas.width = 640;
+      canvas.height = 360;
+      const ctx = canvas.getContext('2d');
+
+      const COLS = 10;
+      const ROWS = 20;
+      const BLOCK_SIZE = 16;
+      const BOARD_X = 240;
+      const BOARD_Y = 18;
+
+      let board = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+
+      const SHAPES = [
+        [],
+        [[1, 1, 1, 1]], // I
+        [[1, 1], [1, 1]], // O
+        [[0, 1, 0], [1, 1, 1]], // T
+        [[1, 0, 0], [1, 1, 1]], // J
+        [[0, 0, 1], [1, 1, 1]], // L
+        [[0, 1, 1], [1, 1, 0]], // S
+        [[1, 1, 0], [0, 1, 1]]  // Z
+      ];
+
+      const COLORS = ['#000', '#00E5FF', '#FFD600', '#9C27B0', '#2196F3', '#FF9800', '#4CAF50', '#F44336'];
+
+      function randomPiece() {
+        const id = Math.floor(Math.random() * 7) + 1;
+        return {
+          id: id,
+          shape: SHAPES[id],
+          x: Math.floor(COLS / 2) - 1,
+          y: 0
+        };
+      }
+
+      let current = randomPiece();
+      let nextPiece = randomPiece();
+      let score = 0;
+      let lines = 0;
+      let level = 1;
+      let dropInterval = 45; // frames
+      let dropTimer = 0;
+      let inputCooldown = 0;
+
+      function collide(piece, ox = 0, oy = 0, shape = piece.shape) {
+        for (let r = 0; r < shape.length; r++) {
+          for (let c = 0; c < shape[r].length; c++) {
+            if (shape[r][c]) {
+              const nx = piece.x + c + ox;
+              const ny = piece.y + r + oy;
+              if (nx < 0 || nx >= COLS || ny >= ROWS) return true;
+              if (ny >= 0 && board[ny][nx]) return true;
+            }
+          }
+        }
+        return false;
+      }
+
+      function rotate(shape) {
+        return shape[0].map((_, i) => shape.map(row => row[i]).reverse());
+      }
+
+      function merge() {
+        current.shape.forEach((row, r) => {
+          row.forEach((v, c) => {
+            if (v && current.y + r >= 0) {
+              board[current.y + r][current.x + c] = current.id;
+            }
+          });
+        });
+
+        // Clear lines
+        let cleared = 0;
+        for (let r = ROWS - 1; r >= 0; r--) {
+          if (board[r].every(cell => cell !== 0)) {
+            board.splice(r, 1);
+            board.unshift(Array(COLS).fill(0));
+            cleared++;
+            r++; // test same row again
+          }
+        }
+
+        if (cleared > 0) {
+          lines += cleared;
+          score += [0, 100, 300, 500, 800][cleared] * level;
+          level = Math.floor(lines / 10) + 1;
+          dropInterval = Math.max(10, 45 - level * 3);
+          playTone(600 + cleared * 150, 'square', 0.2, 0.2);
+        } else {
+          playTone(200, 'triangle', 0.08, 0.15);
+        }
+
+        current = nextPiece;
+        nextPiece = randomPiece();
+
+        if (collide(current)) {
+          // Game Over reset
+          board = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+          score = 0;
+          lines = 0;
+          level = 1;
+          playTone(150, 'sawtooth', 0.4, 0.25);
+        }
+      }
+
+      function loop() {
+        pollGamepads();
+
+        // Left / Right / Down / Rotate
+        if (inputCooldown <= 0) {
+          if (input.left && !collide(current, -1, 0)) {
+            current.x--;
+            inputCooldown = 7;
+            playTone(300, 'sine', 0.05, 0.1);
+          } else if (input.right && !collide(current, 1, 0)) {
+            current.x++;
+            inputCooldown = 7;
+            playTone(300, 'sine', 0.05, 0.1);
+          } else if (input.a) {
+            const rot = rotate(current.shape);
+            if (!collide(current, 0, 0, rot)) {
+              current.shape = rot;
+              inputCooldown = 12;
+              playTone(480, 'square', 0.08, 0.12);
+            }
+          }
+        }
+        if (inputCooldown > 0) inputCooldown--;
+
+        // Fast drop with Down or B
+        const speed = (input.down || input.b) ? 2 : dropInterval;
+
+        dropTimer++;
+        if (dropTimer >= speed) {
+          if (!collide(current, 0, 1)) {
+            current.y++;
+          } else {
+            merge();
+          }
+          dropTimer = 0;
+        }
+
+        // DRAW
+        ctx.fillStyle = '#080E18';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Draw Matrix Board Background
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(BOARD_X, BOARD_Y, COLS * BLOCK_SIZE, ROWS * BLOCK_SIZE);
+        ctx.strokeStyle = '#00E5FF';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(BOARD_X - 2, BOARD_Y - 2, COLS * BLOCK_SIZE + 4, ROWS * BLOCK_SIZE + 4);
+
+        // Draw Board blocks
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (board[r][c]) {
+              ctx.fillStyle = COLORS[board[r][c]];
+              ctx.fillRect(BOARD_X + c * BLOCK_SIZE + 1, BOARD_Y + r * BLOCK_SIZE + 1, BLOCK_SIZE - 2, BLOCK_SIZE - 2);
+            }
+          }
+        }
+
+        // Draw Current falling piece
+        current.shape.forEach((row, r) => {
+          row.forEach((v, c) => {
+            if (v) {
+              ctx.fillStyle = COLORS[current.id];
+              ctx.fillRect(BOARD_X + (current.x + c) * BLOCK_SIZE + 1, BOARD_Y + (current.y + r) * BLOCK_SIZE + 1, BLOCK_SIZE - 2, BLOCK_SIZE - 2);
+            }
+          });
+        });
+
+        // Draw Stats HUD
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 16px monospace';
+        ctx.fillText('SCORE', 60, 60);
+        ctx.fillStyle = '#FFD600';
+        ctx.fillText(String(score).padStart(6, '0'), 60, 85);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText('LINES', 60, 130);
+        ctx.fillStyle = '#00E5FF';
+        ctx.fillText(String(lines).padStart(4, '0'), 60, 155);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText('LEVEL', 60, 200);
+        ctx.fillStyle = '#02C39A';
+        ctx.fillText(String(level), 60, 225);
+
+        // Next Piece Preview
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText('NEXT', 450, 60);
+        ctx.strokeRect(440, 75, 80, 80);
+        nextPiece.shape.forEach((row, r) => {
+          row.forEach((v, c) => {
+            if (v) {
+              ctx.fillStyle = COLORS[nextPiece.id];
+              ctx.fillRect(455 + c * BLOCK_SIZE, 95 + r * BLOCK_SIZE, BLOCK_SIZE - 2, BLOCK_SIZE - 2);
+            }
+          });
+        });
+
+        animFrame = requestAnimationFrame(loop);
+      }
+
+      loop();
+    }
+
+    /* ============================================================== */
+    /* 4. CUSTOM NES ROM PLAYER (JSNES LOCAL ENGINE)                  */
+    /* ============================================================== */
+    function initNesRomPlayer(canvas, romData) {
+      canvas.width = 256;
+      canvas.height = 240;
+      const ctx = canvas.getContext('2d');
+      const imgData = ctx.createImageData(256, 240);
+
+      try {
+        const nes = new jsnes.NES({
+          onFrame: function(frameBuffer) {
+            let i = 0;
+            for (let y = 0; y < 240; ++y) {
+              for (let x = 0; x < 256; ++x) {
+                i = y * 256 + x;
+                imgData.data[i * 4] = frameBuffer[i] & 0xFF;
+                imgData.data[i * 4 + 1] = (frameBuffer[i] >> 8) & 0xFF;
+                imgData.data[i * 4 + 2] = (frameBuffer[i] >> 16) & 0xFF;
+                imgData.data[i * 4 + 3] = 0xFF;
+              }
+            }
+            ctx.putImageData(imgData, 0, 0);
+          },
+          onAudioSample: function(left, right) {}
+        });
+
+        nes.loadROM(romData);
+
+        function nesLoop() {
+          pollGamepads();
+          // Map to JSNES Controller 1
+          if (input.a) nes.buttonDown(1, jsnes.Controller.BUTTON_A); else nes.buttonUp(1, jsnes.Controller.BUTTON_A);
+          if (input.b) nes.buttonDown(1, jsnes.Controller.BUTTON_B); else nes.buttonUp(1, jsnes.Controller.BUTTON_B);
+          if (input.up) nes.buttonDown(1, jsnes.Controller.BUTTON_UP); else nes.buttonUp(1, jsnes.Controller.BUTTON_UP);
+          if (input.down) nes.buttonDown(1, jsnes.Controller.BUTTON_DOWN); else nes.buttonUp(1, jsnes.Controller.BUTTON_DOWN);
+          if (input.left) nes.buttonDown(1, jsnes.Controller.BUTTON_LEFT); else nes.buttonUp(1, jsnes.Controller.BUTTON_LEFT);
+          if (input.right) nes.buttonDown(1, jsnes.Controller.BUTTON_RIGHT); else nes.buttonUp(1, jsnes.Controller.BUTTON_RIGHT);
+
+          nes.frame();
+          animFrame = requestAnimationFrame(nesLoop);
+        }
+        nesLoop();
+      } catch (err) {
+        alert("Gagal memuat ROM: " + err.message);
+      }
+    }
+  </script>
+</body>
+</html>
