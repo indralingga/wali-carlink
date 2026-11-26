@@ -1209,7 +1209,7 @@ public final class AiCoPilotManager implements android.speech.tts.TextToSpeech.O
                         kotlin.io.ByteStreamsKt.copyTo$default(inputStream, fileOutputStream, 0, 2, null);
                         kotlin.io.CloseableKt.closeFinally(fileOutputStream, null);
                         kotlin.io.CloseableKt.closeFinally(inputStreamOpen, null);
-                        android.util.Log.d(this.TAG, "Loaded pre-packaged Gemini Aoede voice from assets: " + file2.getName());
+                        android.util.Log.d(this.TAG, "Loaded pre-packaged Gemini Zephyr voice from assets: " + file2.getName());
                     } catch (java.lang.Throwable th) {
                         try {
                             throw th;
@@ -1251,7 +1251,7 @@ public final class AiCoPilotManager implements android.speech.tts.TextToSpeech.O
         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(apiKey, "$apiKey");
         java.lang.String ownerName = com.j5evo.carlink.utils.CarSettingsManager.INSTANCE.getOwnerName(this$0.context);
         java.lang.String carName = com.j5evo.carlink.utils.CarSettingsManager.INSTANCE.getCarName(this$0.context);
-        java.lang.String str = kotlin.jvm.internal.Intrinsics.areEqual(com.j5evo.carlink.utils.CarSettingsManager.INSTANCE.getAiVoiceGender(this$0.context), "MALE") ? "Puck" : "Aoede";
+        java.lang.String str = "Zephyr";
         java.util.ArrayList arrayList = new java.util.ArrayList();
         arrayList.add("Halo " + ownerName + "! " + carName + " siap nemenin perjalananmu nih. Mau ngobrolin apa sekarang?");
         arrayList.add("Halo " + ownerName + ", karakter suara perempuan telah aktif. Siap mendampingi perjalanan Anda bersama " + carName + ".");
@@ -1395,7 +1395,7 @@ public final class AiCoPilotManager implements android.speech.tts.TextToSpeech.O
         this.pendingSpeechText = strCleanTextForSpeech;
         this.pendingSpeechCallback = onDone;
         final java.lang.String strRemoveSurrounding = kotlin.text.StringsKt.removeSurrounding(kotlin.text.StringsKt.removeSurrounding(kotlin.text.StringsKt.trim((java.lang.CharSequence) com.j5evo.carlink.utils.CarSettingsManager.INSTANCE.getGeminiApiKey(this.context)).toString(), (java.lang.CharSequence) "\"", (java.lang.CharSequence) "\""), (java.lang.CharSequence) "'", (java.lang.CharSequence) "'");
-        final java.lang.String str = kotlin.jvm.internal.Intrinsics.areEqual(com.j5evo.carlink.utils.CarSettingsManager.INSTANCE.getAiVoiceGender(this.context), "MALE") ? "Puck" : "Aoede";
+        final java.lang.String str = "Zephyr";
         final java.io.File cacheFile = getCacheFile(strCleanTextForSpeech, str);
         if (cacheFile.exists() && cacheFile.length() > 500 && ensureWavFile(cacheFile)) {
             android.util.Log.d(this.TAG, "Playing cached Gemini Neural Audio (" + str + ") instantly (0ms delay)!");

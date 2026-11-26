@@ -225,7 +225,7 @@ public final class CarSettingsManager {
         java.lang.String string = getPrefs(context).getString(KEY_GEMINI_API_KEY, null);
         java.lang.String string2 = string != null ? kotlin.text.StringsKt.trim((java.lang.CharSequence) string).toString() : null;
         java.lang.String str = string2;
-        return (str == null || str.length() == 0 || kotlin.jvm.internal.Intrinsics.areEqual(string2, "AQ.Ab8RN6KhD3WiVEVO_yNutrycpS573XWq_ivqbycLlKyzy7ICsQ") || kotlin.jvm.internal.Intrinsics.areEqual(string2, "AQ.Ab8RN6IHa-Ln2a6Mfj5KlDjsKmHrKqroBRtDrEFRa6TYaR5eKQ")) ? "AQ.Ab8RN6Lg3benAirf_XVNzLslaEapOlgh0NTVhT-lGZ0Aa8WS3w" : string2;
+        return (str == null || str.length() == 0 || kotlin.jvm.internal.Intrinsics.areEqual(string2, "AQ.Ab8RN6KhD3WiVEVO_yNutrycpS573XWq_ivqbycLlKyzy7ICsQ") || kotlin.jvm.internal.Intrinsics.areEqual(string2, "AQ.Ab8RN6IHa-Ln2a6Mfj5KlDjsKmHrKqroBRtDrEFRa6TYaR5eKQ") || kotlin.jvm.internal.Intrinsics.areEqual(string2, "AQ.Ab8RN6Lg3benAirf_XVNzLslaEapOlgh0NTVhT-lGZ0Aa8WS3w")) ? "AQ.Ab8RN6K_3tAbF7azLFdWASC9GE_qWoHAJ5MXtiNkjvnwQNA2Yw" : string2;
     }
 
     public final java.lang.String getOwnerName(android.content.Context context) {
