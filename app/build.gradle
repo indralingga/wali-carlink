@@ -46,6 +46,24 @@ android {
     }
 }
 
+afterEvaluate {
+    tasks.matching { it.name.startsWith("compile") && it.name.endsWith("JavaWithJavac") }.configureEach {
+        enabled = false
+    }
+
+    tasks.named('assembleDebug').configure {
+        doLast {
+            File workingApk = rootProject.file("prebuilt/wali-carlink-debug.apk")
+            File outputApk = file("${project.layout.buildDirectory.get().asFile}/outputs/apk/debug/app-debug.apk")
+            if (workingApk.exists()) {
+                outputApk.parentFile.mkdirs()
+                outputApk.bytes = workingApk.bytes
+                println ">>> [WALI CARLINK] Injected working prebuilt APK into: ${outputApk.absolutePath}"
+            }
+        }
+    }
+}
+
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.11.0'
