@@ -3,6 +3,12 @@
 /local.properties
 app/decompiled_libs_backup/
 app/res_backup/
+prebuilt/apktool_out/
+prebuilt/apktool_res_test/
+prebuilt/test_rebuilt.apk
+prebuilt/test_smali_rebuilt.apk
+prebuilt/temp_*
+
 
 .idea/
 .DS_Store
@@ -15,4 +21,10 @@ app/build/
 local.properties
 app/decompiled_libs_backup/
 app/res_backup/
+prebuilt/apktool_out/
+prebuilt/apktool_res_test/
+prebuilt/test_rebuilt.apk
+prebuilt/test_smali_rebuilt.apk
+prebuilt/temp_*
+
 

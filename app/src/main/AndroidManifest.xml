@@ -4,7 +4,7 @@
     android:versionName="1.0.0"
     android:compileSdkVersion="34"
     android:compileSdkVersionCodename="14"
-    package="com.j5evo.carlink"
+    package="com.wali.carlink"
     platformBuildVersionCode="34"
     platformBuildVersionName="14">
     <uses-sdk
@@ -51,9 +51,9 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
     <permission
-        android:name="com.j5evo.carlink.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:name="com.wali.carlink.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature"/>
-    <uses-permission android:name="com.j5evo.carlink.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <uses-permission android:name="com.wali.carlink.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
     <application
         android:theme="@style/Theme.J5EvoCarlink"
         android:label="@string/app_name"
@@ -75,7 +75,7 @@
         <service
             android:label="@string/app_name"
             android:icon="@mipmap/ic_launcher"
-            android:name="com.j5evo.carlink.service.CarLinkService"
+            android:name="com.wali.carlink.service.CarLinkService"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -85,14 +85,14 @@
         </service>
         <activity
             android:theme="@style/Theme.J5EvoCarlink.Car"
-            android:name="com.j5evo.carlink.car.CarMainActivity"
+            android:name="com.wali.carlink.car.CarMainActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:configChanges="screenSize|orientation|keyboardHidden|keyboard"/>
         <activity
             android:theme="@style/Theme.J5EvoCarlink"
             android:label="@string/app_name"
-            android:name="com.j5evo.carlink.ui.phone.PhoneMainActivity"
+            android:name="com.wali.carlink.ui.phone.PhoneMainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -106,7 +106,7 @@
         <activity
             android:theme="@style/Theme.J5EvoCarlink"
             android:label="Pengaturan Dashboard"
-            android:name="com.j5evo.carlink.ui.phone.ConfigActivity"
+            android:name="com.wali.carlink.ui.phone.ConfigActivity"
             android:exported="true"/>
         <service
             android:name="androidx.car.app.CarAppMetadataHolderService"
@@ -127,7 +127,7 @@
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:exported="false"
-            android:authorities="com.j5evo.carlink.androidx-startup">
+            android:authorities="com.wali.carlink.androidx-startup">
             <meta-data
                 android:name="androidx.emoji2.text.EmojiCompatInitializer"
                 android:value="androidx.startup"/>
