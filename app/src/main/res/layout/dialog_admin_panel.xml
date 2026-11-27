@@ -28,7 +28,7 @@
                 android:id="@+id/tv_admin_subtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Master Admin: Ghany Cahyadi (081322368883)"/>
+                android:text="Master Admin: WALI Almaz (085117009904)"/>
         </LinearLayout>
         <ImageButton
             android:id="@+id/btn_admin_close"

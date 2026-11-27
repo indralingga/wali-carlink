@@ -2594,7 +2594,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="42dp"
                             android:layout_marginTop="6dp"
-                            android:hint="Misal: Bos Ghany / Ibu Dewi"
+                            android:hint="Misal: Om WALI / Ibu Dewi"
                             android:singleLine="true"
                             android:inputType="textPersonName"
                             android:imeOptions="actionDone"

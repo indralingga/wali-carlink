@@ -99,7 +99,7 @@
             android:layout_width="match_parent"
             android:layout_height="46dp"
             android:layout_marginTop="6dp"
-            android:hint="Misal: Bos / Ghany / Bro"
+            android:hint="Misal: Bos / WALI / Bro"
             android:singleLine="true"
             android:inputType="textPersonName"
             android:fontFamily="@font/misans"

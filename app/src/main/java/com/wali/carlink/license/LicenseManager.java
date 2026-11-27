@@ -37,7 +37,7 @@ public final class LicenseManager {
         if (zContains) {
             android.content.SharedPreferences sharedPreferences = context.getSharedPreferences(PREFS_NAME, 0);
             if (!sharedPreferences.getBoolean(KEY_IS_ACTIVATED, false)) {
-                sharedPreferences.edit().putBoolean(KEY_IS_ACTIVATED, true).putString(KEY_USER_NAME, "Ghany").putString(KEY_USER_PHONE, ADMIN_PHONE).putString(KEY_LICENSE_KEY, "WALI-VIP-DEV-LIFETIME").putBoolean(KEY_IS_ADMIN, true).apply();
+                sharedPreferences.edit().putBoolean(KEY_IS_ACTIVATED, true).putString(KEY_USER_NAME, "WALI Almaz").putString(KEY_USER_PHONE, ADMIN_PHONE).putString(KEY_LICENSE_KEY, "WALI-VIP-DEV-LIFETIME").putBoolean(KEY_IS_ADMIN, true).apply();
             }
         }
         return zContains;
@@ -638,8 +638,8 @@ public final class LicenseManager {
                 strReplace = ADMIN_PHONE;
             }
             editorPutString.putString(KEY_USER_PHONE, strReplace).putString(KEY_LICENSE_KEY, upperCase).putBoolean(KEY_IS_ADMIN, true).apply();
-            final java.lang.String str2 = "Bos GHANY";
-            com.wali.carlink.utils.CarSettingsManager.INSTANCE.setOwnerName(context, "Bos GHANY");
+            final java.lang.String str2 = "Bos WALI";
+            com.wali.carlink.utils.CarSettingsManager.INSTANCE.setOwnerName(context, "Bos WALI");
             mainHandler.post(new java.lang.Runnable() { // from class: com.wali.carlink.license.LicenseManager$$ExternalSyntheticLambda4
                 @Override // java.lang.Runnable
                 public final void run() {

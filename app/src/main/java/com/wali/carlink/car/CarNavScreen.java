@@ -484,7 +484,7 @@ public final class CarNavScreen extends androidx.car.app.Screen implements andro
         paint5.setTextSize(kotlin.ranges.RangesKt.coerceIn(0.028f * w, 10.0f, 15.0f));
         paint5.setAntiAlias(true);
         paint5.setTextAlign(android.graphics.Paint.Align.CENTER);
-        c.drawText("Copyright © Ghany", cx, 0.965f * h, paint5);
+        c.drawText("", cx, 0.965f * h, paint5);
         android.graphics.Paint paint6 = new android.graphics.Paint();
         paint6.setColor(android.graphics.Color.parseColor("#4A6080"));
         paint6.setTextSize(kotlin.ranges.RangesKt.coerceIn(0.03f * w, 10.0f, 15.0f));

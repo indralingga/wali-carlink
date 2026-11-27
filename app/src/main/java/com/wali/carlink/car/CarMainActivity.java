@@ -14079,7 +14079,7 @@ public final class CarMainActivity extends com.google.android.apps.auto.sdk.CarA
             httpURLConnection.setConnectTimeout(4000);
             httpURLConnection.setReadTimeout(4000);
             httpURLConnection.setRequestMethod("GET");
-            httpURLConnection.setRequestProperty(com.google.common.net.HttpHeaders.USER_AGENT, "J5EvoCarlinkEV/2.0 (Android; id.evo.carlink; contact: ghanycahyadi@gmail.com)");
+            httpURLConnection.setRequestProperty(com.google.common.net.HttpHeaders.USER_AGENT, "J5EvoCarlinkEV/2.0 (Android; id.evo.carlink; contact: wali.almaz@gmail.com)");
             if (httpURLConnection.getResponseCode() == 200) {
                 java.io.BufferedReader bufferedReader = new java.io.BufferedReader(new java.io.InputStreamReader(httpURLConnection.getInputStream()));
                 java.lang.String text = kotlin.io.TextStreamsKt.readText(bufferedReader);

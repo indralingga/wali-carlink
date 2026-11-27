@@ -245,6 +245,8 @@ public final class PhoneMainActivity extends androidx.appcompat.app.AppCompatAct
         final androidx.appcompat.app.AlertDialog alertDialogCreate = new androidx.appcompat.app.AlertDialog.Builder(phoneMainActivity).setView(viewInflate).create();
         kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(alertDialogCreate, "create(...)");
         this.licenseStatusDialog = alertDialogCreate;
+        alertDialogCreate.setCancelable(true);
+        alertDialogCreate.setCanceledOnTouchOutside(true);
         android.view.Window window = alertDialogCreate.getWindow();
         if (window != null) {
             window.setBackgroundDrawableResource(android.R.color.transparent);
@@ -398,7 +400,7 @@ public final class PhoneMainActivity extends androidx.appcompat.app.AppCompatAct
         java.lang.String string = sb.toString();
         kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
         try {
-            this$0.startActivity(new android.content.Intent("android.intent.action.VIEW", android.net.Uri.parse("https://api.whatsapp.com/send?phone=6281322368883&text=" + android.net.Uri.encode(string))));
+            this$0.startActivity(new android.content.Intent("android.intent.action.VIEW", android.net.Uri.parse("https://api.whatsapp.com/send?phone=6285117009904&text=" + android.net.Uri.encode(string))));
         } catch (java.lang.Exception e) {
             android.widget.Toast.makeText(phoneMainActivity, "Gagal membuka WhatsApp: " + e.getMessage(), 0).show();
         }

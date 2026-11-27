@@ -114,21 +114,21 @@ public final class CarMediaBrowserService extends androidx.media.MediaBrowserSer
                     str = "🔴 YouTube Player";
                     str2 = "Streaming Video & Musik J5Evo";
                 } else {
-                    str2 = "By Ghany Cahyadi";
+                    str2 = "WALI Almaz";
                     str = "J5Evo Carlink";
                 }
             } else if (mediaId.equals("action_cockpit")) {
                 str = "🚗 J5Evo Cockpit & Telemetri";
                 str2 = "Speedometer, Baterai EV & Estimasi Jarak";
             } else {
-                str2 = "By Ghany Cahyadi";
+                str2 = "WALI Almaz";
                 str = "J5Evo Carlink";
             }
         } else if (mediaId.equals("action_browser")) {
             str = "🌐 Web Browser Bebas";
             str2 = "Jelajah Internet di Layar Mobil";
         } else {
-            str2 = "By Ghany Cahyadi";
+            str2 = "WALI Almaz";
             str = "J5Evo Carlink";
         }
         android.support.v4.media.session.MediaSessionCompat mediaSessionCompat = null;
