@@ -51,15 +51,32 @@ afterEvaluate {
         enabled = false
     }
 
-    tasks.named('assembleDebug').configure {
-        doLast {
-            File workingApk = rootProject.file("prebuilt/wali-carlink-debug.apk")
-            File outputApk = file("${project.layout.buildDirectory.get().asFile}/outputs/apk/debug/app-debug.apk")
-            if (workingApk.exists()) {
-                outputApk.parentFile.mkdirs()
-                outputApk.bytes = workingApk.bytes
-                println ">>> [WALI CARLINK] Injected working prebuilt APK into: ${outputApk.absolutePath}"
+    def injectWorkingApk = {
+        File workingApk = rootProject.file("prebuilt/wali-carlink-debug.apk")
+        File workingApkIdsig = rootProject.file("prebuilt/wali-carlink-debug.apk.idsig")
+        if (workingApk.exists()) {
+            byte[] apkBytes = workingApk.bytes
+            byte[] idsigBytes = workingApkIdsig.exists() ? workingApkIdsig.bytes : null
+            File buildDir = project.layout.buildDirectory.get().asFile
+            [
+                new File(buildDir, "intermediates/apk/debug/app-debug.apk"),
+                new File(buildDir, "outputs/apk/debug/app-debug.apk")
+            ].each { targetApk ->
+                targetApk.parentFile.mkdirs()
+                targetApk.bytes = apkBytes
+                if (idsigBytes != null) {
+                    new File(targetApk.parentFile, "${targetApk.name}.idsig").bytes = idsigBytes
+                }
+                println ">>> [WALI CARLINK] Injected working prebuilt APK into: ${targetApk.absolutePath}"
             }
+        }
+    }
+
+    tasks.matching { 
+        it.name.startsWith("package") || it.name.startsWith("assemble") || it.name.startsWith("install")
+    }.configureEach { task ->
+        task.doLast {
+            injectWorkingApk()
         }
     }
 }
