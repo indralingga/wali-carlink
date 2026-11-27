@@ -27,52 +27,52 @@ public final class LocalMediaManager {
         private final java.lang.String title;
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final long getId() {
+        public final long component1() {
             return this.id;
         }
 
         /* JADX INFO: renamed from: component10, reason: from getter */
-        public final long getSizeBytes() {
+        public final long component10() {
             return this.sizeBytes;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final java.lang.String getTitle() {
+        public final java.lang.String component2() {
             return this.title;
         }
 
         /* JADX INFO: renamed from: component3, reason: from getter */
-        public final java.lang.String getArtist() {
+        public final java.lang.String component3() {
             return this.artist;
         }
 
         /* JADX INFO: renamed from: component4, reason: from getter */
-        public final java.lang.String getAlbum() {
+        public final java.lang.String component4() {
             return this.album;
         }
 
         /* JADX INFO: renamed from: component5, reason: from getter */
-        public final long getDurationMs() {
+        public final long component5() {
             return this.durationMs;
         }
 
         /* JADX INFO: renamed from: component6, reason: from getter */
-        public final java.lang.String getDataPath() {
+        public final java.lang.String component6() {
             return this.dataPath;
         }
 
         /* JADX INFO: renamed from: component7, reason: from getter */
-        public final android.net.Uri getContentUri() {
+        public final android.net.Uri component7() {
             return this.contentUri;
         }
 
         /* JADX INFO: renamed from: component8, reason: from getter */
-        public final boolean getIsVideo() {
+        public final boolean component8() {
             return this.isVideo;
         }
 
         /* JADX INFO: renamed from: component9, reason: from getter */
-        public final java.lang.String getFolderName() {
+        public final java.lang.String component9() {
             return this.folderName;
         }
 
@@ -181,7 +181,7 @@ public final class LocalMediaManager {
     }
 
     /* JADX INFO: compiled from: LocalMediaManager.kt */
-    @kotlin.Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0017\b\u0087\b\u0018\u00002\u00020\u0001B1\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\b¢\u0006\u0002\u0010\nJ\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0018\u001a\u00020\bHÆ\u0003J\t\u0010\u0019\u001a\u00020\bHÆ\u0003J;\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\bHÆ\u0001J\u0013\u0010\u001b\u001a\u00020\b2\b\u0010\u001c\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001d\u001a\u00020\u0006HÖ\u0001J\t\u0010\u001e\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u000b\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\t\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000fR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\rR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\r¨\u0006\u001f"}, d2 = {"Lcom/j5evo/carlink/media/LocalMediaManager$MediaFolder;", "", androidx.autofill.HintConstants.AUTOFILL_HINT_NAME, "", "path", "itemCount", "", "hasAudio", "", "hasVideo", "(Ljava/lang/String;Ljava/lang/String;IZZ)V", "displayName", "getDisplayName", "()Ljava/lang/String;", "getHasAudio", "()Z", "getHasVideo", "getItemCount", "()I", "getName", "getPath", "component1", "component2", "component3", "component4", "component5", "copy", "equals", "other", "hashCode", "toString", "app_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+    @kotlin.Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0017\b\u0087\b\u0018\u00002\u00020\u0001B1\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\b¢\u0006\u0002\u0010\nJ\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0018\u001a\u00020\bHÆ\u0003J\t\u0010\u0019\u001a\u00020\bHÆ\u0003J;\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\bHÆ\u0001J\u0013\u0010\u001b\u001a\u00020\b2\b\u0010\u001c\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001d\u001a\u00020\u0006HÖ\u0001J\t\u0010\u001e\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u000b\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\t\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000fR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\rR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\r¨\u0006\u001f"}, d2 = {"Lcom/j5evo/carlink/media/LocalMediaManager$MediaFolder;", "", "name", "", "path", "itemCount", "", "hasAudio", "", "hasVideo", "(Ljava/lang/String;Ljava/lang/String;IZZ)V", "displayName", "getDisplayName", "()Ljava/lang/String;", "getHasAudio", "()Z", "getHasVideo", "getItemCount", "()I", "getName", "getPath", "component1", "component2", "component3", "component4", "component5", "copy", "equals", "other", "hashCode", "toString", "app_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class MediaFolder {
         public static final int $stable = 0;
         private final boolean hasAudio;
@@ -213,27 +213,27 @@ public final class LocalMediaManager {
         }
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final java.lang.String getName() {
+        public final java.lang.String component1() {
             return this.name;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final java.lang.String getPath() {
+        public final java.lang.String component2() {
             return this.path;
         }
 
         /* JADX INFO: renamed from: component3, reason: from getter */
-        public final int getItemCount() {
+        public final int component3() {
             return this.itemCount;
         }
 
         /* JADX INFO: renamed from: component4, reason: from getter */
-        public final boolean getHasAudio() {
+        public final boolean component4() {
             return this.hasAudio;
         }
 
         /* JADX INFO: renamed from: component5, reason: from getter */
-        public final boolean getHasVideo() {
+        public final boolean component5() {
             return this.hasVideo;
         }
 
@@ -346,7 +346,7 @@ public final class LocalMediaManager {
         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(context, "context");
         java.util.ArrayList arrayList = new java.util.ArrayList();
         try {
-            android.database.Cursor cursorQuery = context.getContentResolver().query(android.provider.MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, new java.lang.String[]{"_id", "title", "artist", "album", androidx.constraintlayout.core.motion.utils.TypedValues.TransitionType.S_DURATION, "_data", "_size", "bucket_display_name"}, "duration >= 15000", null, "title ASC");
+            android.database.Cursor cursorQuery = context.getContentResolver().query(android.provider.MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, new java.lang.String[]{"_id", "title", "artist", "album", "duration", "_data", "_size", "bucket_display_name"}, "duration >= 15000", null, "title ASC");
             if (cursorQuery != null) {
                 android.database.Cursor cursor = cursorQuery;
                 try {
@@ -355,7 +355,7 @@ public final class LocalMediaManager {
                     int columnIndexOrThrow2 = cursor2.getColumnIndexOrThrow("title");
                     int columnIndexOrThrow3 = cursor2.getColumnIndexOrThrow("artist");
                     int columnIndexOrThrow4 = cursor2.getColumnIndexOrThrow("album");
-                    int columnIndexOrThrow5 = cursor2.getColumnIndexOrThrow(androidx.constraintlayout.core.motion.utils.TypedValues.TransitionType.S_DURATION);
+                    int columnIndexOrThrow5 = cursor2.getColumnIndexOrThrow("duration");
                     int columnIndexOrThrow6 = cursor2.getColumnIndexOrThrow("_data");
                     int columnIndexOrThrow7 = cursor2.getColumnIndexOrThrow("_size");
                     int columnIndex = cursor2.getColumnIndex("bucket_display_name");
@@ -542,14 +542,14 @@ public final class LocalMediaManager {
         java.lang.String str = targetFolderName;
         java.util.ArrayList arrayList = new java.util.ArrayList();
         try {
-            android.database.Cursor cursorQuery = context.getContentResolver().query(android.provider.MediaStore.Video.Media.EXTERNAL_CONTENT_URI, new java.lang.String[]{"_id", "title", androidx.constraintlayout.core.motion.utils.TypedValues.TransitionType.S_DURATION, "_data", "_size", "bucket_display_name"}, "bucket_display_name = ? OR _data LIKE ?", new java.lang.String[]{str, "%/" + str + "/%"}, "title ASC");
+            android.database.Cursor cursorQuery = context.getContentResolver().query(android.provider.MediaStore.Video.Media.EXTERNAL_CONTENT_URI, new java.lang.String[]{"_id", "title", "duration", "_data", "_size", "bucket_display_name"}, "bucket_display_name = ? OR _data LIKE ?", new java.lang.String[]{str, "%/" + str + "/%"}, "title ASC");
             if (cursorQuery != null) {
                 android.database.Cursor cursor = cursorQuery;
                 try {
                     android.database.Cursor cursor2 = cursor;
                     int columnIndexOrThrow = cursor2.getColumnIndexOrThrow("_id");
                     int columnIndexOrThrow2 = cursor2.getColumnIndexOrThrow("title");
-                    int columnIndexOrThrow3 = cursor2.getColumnIndexOrThrow(androidx.constraintlayout.core.motion.utils.TypedValues.TransitionType.S_DURATION);
+                    int columnIndexOrThrow3 = cursor2.getColumnIndexOrThrow("duration");
                     int columnIndexOrThrow4 = cursor2.getColumnIndexOrThrow("_data");
                     int columnIndexOrThrow5 = cursor2.getColumnIndexOrThrow("_size");
                     int columnIndex = cursor2.getColumnIndex("bucket_display_name");

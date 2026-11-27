@@ -661,7 +661,7 @@
             <Button
                 android:textSize="15sp"
                 android:id="@+id/key_symbols_first"
-                android:text="?123"
+                android:text="@string/key_symbols_label"
                 android:layout_weight="1.4"
                 style="@style/CarKeyStyleSpecial"/>
             <Button
@@ -715,7 +715,7 @@
         <Button
             android:textSize="15sp"
             android:id="@+id/key_mode_switch"
-            android:text="?123"
+            android:text="@string/key_symbols_label"
             android:layout_weight="1.4"
             style="@style/CarKeyStyleSpecial"/>
         <Button

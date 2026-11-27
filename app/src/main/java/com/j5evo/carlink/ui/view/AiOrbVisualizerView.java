@@ -219,7 +219,7 @@ public final class AiOrbVisualizerView extends android.view.View {
             }
             iCoerceIn = (int) (f4 + (fSin * i));
         } else {
-            iCoerceIn = kotlin.ranges.RangesKt.coerceIn((int) (androidx.compose.material3.MenuKt.InTransitionDuration + (this.micLevel * 135)), 100, 255);
+            iCoerceIn = kotlin.ranges.RangesKt.coerceIn((int) (120 + (this.micLevel * 135)), 100, 255);
         }
         paint.setAlpha(iCoerceIn);
         canvas.drawCircle(f5, f6, f16 * 0.32f, this.orbPaint);

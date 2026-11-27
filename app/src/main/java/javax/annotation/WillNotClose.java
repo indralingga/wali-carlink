@@ -1,7 +1,0 @@
-package javax.annotation;
-
-/* JADX INFO: loaded from: classes2.dex */
-@java.lang.annotation.Documented
-@java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy.RUNTIME)
-public @interface WillNotClose {
-}

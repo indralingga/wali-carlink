@@ -259,4 +259,5 @@
     <string name="title_youtube">YouTube</string>
     <string name="tooltip_description">tooltip</string>
     <string name="tooltip_label">show tooltip</string>
+    <string name="key_symbols_label">\?123</string>
 </resources>

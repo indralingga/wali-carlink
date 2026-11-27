@@ -44,7 +44,7 @@ public final class LocalThumbnailLoader {
         }
         int i4 = i;
         if ((i3 & 8) != 0) {
-            i2 = androidx.compose.material3.MenuKt.InTransitionDuration;
+            i2 = 120;
         }
         localThumbnailLoader.loadThumbnail(context, localMediaItem, i4, i2, function1);
     }
@@ -106,7 +106,7 @@ public final class LocalThumbnailLoader {
         if (objectRef.element != 0) {
             try {
                 if (((android.graphics.Bitmap) objectRef.element).getWidth() > ((double) i) * 1.5d || ((android.graphics.Bitmap) objectRef.element).getHeight() > ((double) i2) * 1.5d) {
-                    ?? CreateScaledBitmap = android.graphics.Bitmap.createScaledBitmap((android.graphics.Bitmap) objectRef.element, i, i2, true);
+                    android.graphics.Bitmap CreateScaledBitmap = android.graphics.Bitmap.createScaledBitmap((android.graphics.Bitmap) objectRef.element, i, i2, true);
                     kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(CreateScaledBitmap, "createScaledBitmap(...)");
                     if (!kotlin.jvm.internal.Intrinsics.areEqual((java.lang.Object) CreateScaledBitmap, objectRef.element)) {
                         ((android.graphics.Bitmap) objectRef.element).recycle();

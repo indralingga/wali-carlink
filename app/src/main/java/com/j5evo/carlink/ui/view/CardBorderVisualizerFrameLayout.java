@@ -193,7 +193,7 @@ public final class CardBorderVisualizerFrameLayout extends android.widget.FrameL
         canvas.drawLine(f13, this.cardRect.bottom, f14, this.cardRect.bottom, this.softGlowEdgePaint);
         float f15 = this.strobeIntensity;
         if (f15 > 0.05f) {
-            int iCoerceIn3 = kotlin.ranges.RangesKt.coerceIn((int) (f15 * 90), 0, androidx.compose.material3.MenuKt.InTransitionDuration);
+            int iCoerceIn3 = kotlin.ranges.RangesKt.coerceIn((int) (f15 * 90), 0, 120);
             this.strobePaint.setColor(-1);
             this.strobePaint.setAlpha(iCoerceIn3);
             this.strobePaint.setStrokeWidth(((this.strobeIntensity * 2.0f) + 2.0f) * f);

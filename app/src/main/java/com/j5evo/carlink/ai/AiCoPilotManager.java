@@ -123,12 +123,12 @@ public final class AiCoPilotManager implements android.speech.tts.TextToSpeech.O
         }
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final java.lang.String getRole() {
+        public final java.lang.String component1() {
             return this.role;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final java.lang.String getText() {
+        public final java.lang.String component2() {
             return this.text;
         }
 

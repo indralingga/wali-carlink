@@ -91,9 +91,9 @@ public final class CarNavScreen extends androidx.car.app.Screen implements andro
             @Override // java.lang.Runnable
             public void run() {
                 android.view.Surface surface;
-                if (this.this$0.isRendering && (surface = this.this$0.currentSurface) != null && surface.isValid()) {
-                    this.this$0.drawDashboard();
-                    this.this$0.mainHandler.postDelayed(this, 1000L);
+                if (CarNavScreen.this$0.isRendering && (surface = CarNavScreen.this$0.currentSurface) != null && surface.isValid()) {
+                    CarNavScreen.this$0.drawDashboard();
+                    CarNavScreen.this$0.mainHandler.postDelayed(this, 1000L);
                 }
             }
         };
@@ -110,7 +110,7 @@ public final class CarNavScreen extends androidx.car.app.Screen implements andro
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX INFO: compiled from: CarNavScreen.kt */
-    @kotlin.Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0006\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0082\b\u0018\u00002\u00020\u0001B%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0006¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0006HÆ\u0003J1\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u0006HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001J\t\u0010\u0019\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0007\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\nR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\r¨\u0006\u001a"}, d2 = {"Lcom/j5evo/carlink/car/CarNavScreen$SpkluPoint;", "", androidx.autofill.HintConstants.AUTOFILL_HINT_NAME, "", "provider", "lat", "", "lon", "(Ljava/lang/String;Ljava/lang/String;DD)V", "getLat", "()D", "getLon", "getName", "()Ljava/lang/String;", "getProvider", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "", "toString", "app_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+    @kotlin.Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0006\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0082\b\u0018\u00002\u00020\u0001B%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0006¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0006HÆ\u0003J1\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u0006HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001J\t\u0010\u0019\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0007\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\nR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\r¨\u0006\u001a"}, d2 = {"Lcom/j5evo/carlink/car/CarNavScreen$SpkluPoint;", "", "name", "", "provider", "lat", "", "lon", "(Ljava/lang/String;Ljava/lang/String;DD)V", "getLat", "()D", "getLon", "getName", "()Ljava/lang/String;", "getProvider", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "", "toString", "app_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     static final /* data */ class SpkluPoint {
         private final double lat;
         private final double lon;
@@ -136,22 +136,22 @@ public final class CarNavScreen extends androidx.car.app.Screen implements andro
         }
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final java.lang.String getName() {
+        public final java.lang.String component1() {
             return this.name;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final java.lang.String getProvider() {
+        public final java.lang.String component2() {
             return this.provider;
         }
 
         /* JADX INFO: renamed from: component3, reason: from getter */
-        public final double getLat() {
+        public final double component3() {
             return this.lat;
         }
 
         /* JADX INFO: renamed from: component4, reason: from getter */
-        public final double getLon() {
+        public final double component4() {
             return this.lon;
         }
 
@@ -232,12 +232,12 @@ public final class CarNavScreen extends androidx.car.app.Screen implements andro
             @Override // java.util.Comparator
             public final int compare(T t, T t2) {
                 com.j5evo.carlink.car.CarNavScreen.SpkluPoint spkluPoint = (com.j5evo.carlink.car.CarNavScreen.SpkluPoint) t;
-                double lat = spkluPoint.getLat() - this.this$0.latitude;
-                double lon = spkluPoint.getLon() - this.this$0.longitude;
+                double lat = spkluPoint.getLat() - CarNavScreen.this$0.latitude;
+                double lon = spkluPoint.getLon() - CarNavScreen.this$0.longitude;
                 java.lang.Double dValueOf = java.lang.Double.valueOf(java.lang.Math.sqrt((lat * lat) + (lon * lon)));
                 com.j5evo.carlink.car.CarNavScreen.SpkluPoint spkluPoint2 = (com.j5evo.carlink.car.CarNavScreen.SpkluPoint) t2;
-                double lat2 = spkluPoint2.getLat() - this.this$0.latitude;
-                double lon2 = spkluPoint2.getLon() - this.this$0.longitude;
+                double lat2 = spkluPoint2.getLat() - CarNavScreen.this$0.latitude;
+                double lon2 = spkluPoint2.getLon() - CarNavScreen.this$0.longitude;
                 return kotlin.comparisons.ComparisonsKt.compareValues(dValueOf, java.lang.Double.valueOf(java.lang.Math.sqrt((lat2 * lat2) + (lon2 * lon2))));
             }
         });
@@ -709,7 +709,7 @@ public final class CarNavScreen extends androidx.car.app.Screen implements andro
         private final java.lang.String icon;
         private final java.lang.String label;
 
-        public static /* synthetic */ com.j5evo.carlink.car.CarNavScreen.drawQuickChips.Chip copy$default(com.j5evo.carlink.car.CarNavScreen.drawQuickChips.Chip chip, java.lang.String str, java.lang.String str2, java.lang.String str3, int i, java.lang.Object obj) {
+        public static /* synthetic */ Chip copy$default(Chip chip, java.lang.String str, java.lang.String str2, java.lang.String str3, int i, java.lang.Object obj) {
             if ((i & 1) != 0) {
                 str = chip.icon;
             }
@@ -723,35 +723,35 @@ public final class CarNavScreen extends androidx.car.app.Screen implements andro
         }
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final java.lang.String getIcon() {
+        public final java.lang.String component1() {
             return this.icon;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final java.lang.String getLabel() {
+        public final java.lang.String component2() {
             return this.label;
         }
 
         /* JADX INFO: renamed from: component3, reason: from getter */
-        public final java.lang.String getColorHex() {
+        public final java.lang.String component3() {
             return this.colorHex;
         }
 
-        public final com.j5evo.carlink.car.CarNavScreen.drawQuickChips.Chip copy(java.lang.String icon, java.lang.String label, java.lang.String colorHex) {
+        public final Chip copy(java.lang.String icon, java.lang.String label, java.lang.String colorHex) {
             kotlin.jvm.internal.Intrinsics.checkNotNullParameter(icon, "icon");
             kotlin.jvm.internal.Intrinsics.checkNotNullParameter(label, "label");
             kotlin.jvm.internal.Intrinsics.checkNotNullParameter(colorHex, "colorHex");
-            return new com.j5evo.carlink.car.CarNavScreen.drawQuickChips.Chip(icon, label, colorHex);
+            return new Chip(icon, label, colorHex);
         }
 
         public boolean equals(java.lang.Object other) {
             if (this == other) {
                 return true;
             }
-            if (!(other instanceof com.j5evo.carlink.car.CarNavScreen.drawQuickChips.Chip)) {
+            if (!(other instanceof Chip)) {
                 return false;
             }
-            com.j5evo.carlink.car.CarNavScreen.drawQuickChips.Chip chip = (com.j5evo.carlink.car.CarNavScreen.drawQuickChips.Chip) other;
+            Chip chip = (Chip) other;
             return kotlin.jvm.internal.Intrinsics.areEqual(this.icon, chip.icon) && kotlin.jvm.internal.Intrinsics.areEqual(this.label, chip.label) && kotlin.jvm.internal.Intrinsics.areEqual(this.colorHex, chip.colorHex);
         }
 
@@ -793,12 +793,12 @@ public final class CarNavScreen extends androidx.car.app.Screen implements andro
         float f5 = ((w - (f * 2.0f)) - (2 * 12.0f)) / 3;
         int i = 0;
         boolean z = true;
-        for (java.lang.Object obj : kotlin.collections.CollectionsKt.listOf((java.lang.Object[]) new com.j5evo.carlink.car.CarNavScreen.drawQuickChips.Chip[]{new com.j5evo.carlink.car.CarNavScreen.drawQuickChips.Chip("▶", "YouTube", "#FF2D55"), new com.j5evo.carlink.car.CarNavScreen.drawQuickChips.Chip("▤", "Media", "#00E5FF"), new com.j5evo.carlink.car.CarNavScreen.drawQuickChips.Chip("◎", "AI Asisten", "#7C3AED")})) {
+        for (java.lang.Object obj : kotlin.collections.CollectionsKt.listOf((java.lang.Object[]) new Chip[]{new Chip("▶", "YouTube", "#FF2D55"), new Chip("▤", "Media", "#00E5FF"), new Chip("◎", "AI Asisten", "#7C3AED")})) {
             int i2 = i + 1;
             if (i < 0) {
                 kotlin.collections.CollectionsKt.throwIndexOverflow();
             }
-            com.j5evo.carlink.car.CarNavScreen.drawQuickChips.Chip chip = (com.j5evo.carlink.car.CarNavScreen.drawQuickChips.Chip) obj;
+            Chip chip = (Chip) obj;
             float f6 = (i * (f5 + f3)) + f;
             float f7 = f6 + f5;
             int color = android.graphics.Color.parseColor(chip.getColorHex());

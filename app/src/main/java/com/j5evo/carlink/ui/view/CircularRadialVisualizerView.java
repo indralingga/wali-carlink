@@ -105,27 +105,27 @@ public final class CircularRadialVisualizerView extends android.view.View {
         }
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final float getAngle() {
+        public final float component1() {
             return this.angle;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final float getDistRatio() {
+        public final float component2() {
             return this.distRatio;
         }
 
         /* JADX INFO: renamed from: component3, reason: from getter */
-        public final float getSpeed() {
+        public final float component3() {
             return this.speed;
         }
 
         /* JADX INFO: renamed from: component4, reason: from getter */
-        public final float getSize() {
+        public final float component4() {
             return this.size;
         }
 
         /* JADX INFO: renamed from: component5, reason: from getter */
-        public final int getAlpha() {
+        public final int component5() {
             return this.alpha;
         }
 

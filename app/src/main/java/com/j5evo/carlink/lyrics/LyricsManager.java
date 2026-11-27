@@ -37,12 +37,12 @@ public final class LyricsManager {
         }
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final long getTimeMs() {
+        public final long component1() {
             return this.timeMs;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final java.lang.String getText() {
+        public final java.lang.String component2() {
             return this.text;
         }
 
@@ -119,12 +119,12 @@ public final class LyricsManager {
         }
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final java.lang.String getTrackName() {
+        public final java.lang.String component1() {
             return this.trackName;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final java.lang.String getArtistName() {
+        public final java.lang.String component2() {
             return this.artistName;
         }
 
@@ -133,12 +133,12 @@ public final class LyricsManager {
         }
 
         /* JADX INFO: renamed from: component4, reason: from getter */
-        public final boolean getIsSynced() {
+        public final boolean component4() {
             return this.isSynced;
         }
 
         /* JADX INFO: renamed from: component5, reason: from getter */
-        public final java.lang.String getPlainLyrics() {
+        public final java.lang.String component5() {
             return this.plainLyrics;
         }
 

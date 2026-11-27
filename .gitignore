@@ -1,6 +1,9 @@
 *.iml
 .gradle
 /local.properties
+app/decompiled_libs_backup/
+app/res_backup/
+
 .idea/
 .DS_Store
 build/
@@ -10,3 +13,6 @@ app/build/
 .externalNativeBuild
 .cxx
 local.properties
+app/decompiled_libs_backup/
+app/res_backup/
+
