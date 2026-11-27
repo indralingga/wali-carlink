@@ -59,8 +59,10 @@ public class YouTubeStreamEngine {
             case "music":
                 query = "top hits indonesia lofi driving music";
                 break;
+            case "wuling":
+            case "almaz":
             case "jaecoo":
-                query = "jaecoo j5 ev review indonesia tips charging";
+                query = "wuling almaz rs tips modifikasi fitur WIND WALI club";
                 break;
             case "news":
                 query = "berita hari ini kompas detik tv live";
@@ -233,11 +235,11 @@ public class YouTubeStreamEngine {
             list.add(new YouTubeVideoModel("mus_2", "Top Pop Hits Indonesia Akustik", "IndoMusic Studio", "45:20", "", "music"));
             list.add(new YouTubeVideoModel("mus_3", "Best Roadtrip Driving Songs", "Night Ride Beats", "58:40", "", "music"));
             list.add(new YouTubeVideoModel("mus_4", "Dangdut Koplo Santai Perjalanan", "Koplo Time", "38:15", "", "music"));
-        } else if ("jaecoo".equalsIgnoreCase(category)) {
-            list.add(new YouTubeVideoModel("jae_1", "Review Lengkap Jaecoo J5 EV Indonesia", "OtoDriver Indonesia", "18:45", "", "jaecoo"));
-            list.add(new YouTubeVideoModel("jae_2", "Tips Charging Cepat & Uji Jarak Tempuh J5", "Fitra Eri", "24:10", "", "jaecoo"));
-            list.add(new YouTubeVideoModel("jae_3", "Fitur Rahasia & V2L Chery Jaecoo J5", "Motomobi TV", "15:30", "", "jaecoo"));
-            list.add(new YouTubeVideoModel("jae_4", "Eksplorasi Fitur Interior & ADAS J5 EV", "LugNutZ AutoJunkie", "21:05", "", "jaecoo"));
+        } else if ("wuling".equalsIgnoreCase(category) || "almaz".equalsIgnoreCase(category) || "jaecoo".equalsIgnoreCase(category)) {
+            list.add(new YouTubeVideoModel("jae_1", "Review Lengkap Wuling Almaz RS Pro Indonesia", "OtoDriver Indonesia", "18:45", "", "jaecoo"));
+            list.add(new YouTubeVideoModel("jae_2", "Tips Fitur Voice Command WIND & IoV Almaz", "Fitra Eri", "24:10", "", "jaecoo"));
+            list.add(new YouTubeVideoModel("jae_3", "Fitur Rahasia & Modifikasi Head Unit Almaz", "Motomobi TV", "15:30", "", "jaecoo"));
+            list.add(new YouTubeVideoModel("jae_4", "Eksplorasi Fitur Interior & ADAS Almaz RS", "LugNutZ AutoJunkie", "21:05", "", "jaecoo"));
         } else if ("news".equalsIgnoreCase(category)) {
             list.add(new YouTubeVideoModel("new_1", "Live Berita Terkini TV Nasional", "Kompas TV Live", "LIVE", "", "news"));
             list.add(new YouTubeVideoModel("new_2", "Update Informasi Lalu Lintas & Cuaca", "Detik News Update", "12:30", "", "news"));

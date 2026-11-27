@@ -27,7 +27,7 @@
             android:textColor="#00e5ff"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="JAECOO J5 • WEB BROWSER"
+            android:text="WULING ALMAZ • WEB BROWSER"
             android:fontFamily="sans-serif-medium"
             android:layout_marginStart="8dp"
             android:letterSpacing="0.08"/>

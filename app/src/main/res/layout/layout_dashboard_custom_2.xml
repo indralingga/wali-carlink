@@ -52,7 +52,7 @@
                 android:textColor="#ffffff"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="JAECOO"
+                android:text="WULING"
                 android:letterSpacing="0.2"/>
             <TextView
                 android:textSize="15sp"
@@ -68,7 +68,7 @@
                 android:textColor="#28d7ff"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="J5 EV"
+                android:text="ALMAZ RS"
                 android:letterSpacing="0.12"/>
         </LinearLayout>
         <FrameLayout

@@ -45,6 +45,8 @@ public final class VehicleTelemetryManager {
     private android.os.HandlerThread backgroundThread;
     private java.lang.String brakePedalFeel;
     private android.car.Car car;
+    private android.location.LocationManager locationManager;
+    private android.location.LocationListener locationListener;
     private final com.j5evo.carlink.vehicle.VehicleTelemetryManager$carPropertyCallback$1 carPropertyCallback;
     private android.car.hardware.property.CarPropertyManager carPropertyManager;
     private final android.content.Context context;
@@ -398,6 +400,49 @@ public final class VehicleTelemetryManager {
                 com.j5evo.carlink.vehicle.VehicleTelemetryManager.start$lambda$4(this.f$0);
             }
         }, 2500L);
+        try {
+            java.lang.Object locService = this.context.getSystemService("location");
+            if (locService instanceof android.location.LocationManager) {
+                this.locationManager = (android.location.LocationManager) locService;
+                this.locationListener = new android.location.LocationListener() {
+                    @Override
+                    public void onLocationChanged(android.location.Location location) {
+                        if (location != null && location.hasSpeed()) {
+                            final int speedKmh = java.lang.Math.round(location.getSpeed() * 3.6f);
+                            if (VehicleTelemetryManager.this.currentSpeedKmh != speedKmh) {
+                                VehicleTelemetryManager.this.currentSpeedKmh = speedKmh;
+                                VehicleTelemetryManager.this.mainHandler.post(new java.lang.Runnable() {
+                                    @Override
+                                    public void run() {
+                                        VehicleTelemetryManager.VehicleTelemetryListener l = VehicleTelemetryManager.this.listener;
+                                        if (l != null) {
+                                            l.onVehicleSpeedChanged(speedKmh);
+                                        }
+                                    }
+                                });
+                            }
+                        }
+                    }
+                    @Override
+                    public void onStatusChanged(java.lang.String provider, int status, android.os.Bundle extras) {}
+                    @Override
+                    public void onProviderEnabled(java.lang.String provider) {}
+                    @Override
+                    public void onProviderDisabled(java.lang.String provider) {}
+                };
+                if (androidx.core.content.ContextCompat.checkSelfPermission(this.context, "android.permission.ACCESS_FINE_LOCATION") == 0 ||
+                    androidx.core.content.ContextCompat.checkSelfPermission(this.context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
+                    if (this.locationManager.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER)) {
+                        this.locationManager.requestLocationUpdates(android.location.LocationManager.GPS_PROVIDER, 1000L, 0.5f, this.locationListener, android.os.Looper.getMainLooper());
+                        android.util.Log.i(TAG, "GPS speed telemetry active on Wuling Almaz Head Unit.");
+                    } else if (this.locationManager.isProviderEnabled(android.location.LocationManager.NETWORK_PROVIDER)) {
+                        this.locationManager.requestLocationUpdates(android.location.LocationManager.NETWORK_PROVIDER, 1000L, 0.5f, this.locationListener, android.os.Looper.getMainLooper());
+                    }
+                }
+            }
+        } catch (java.lang.Throwable locEx) {
+            android.util.Log.w(TAG, "Location/GPS speed provider initialization: " + locEx.getMessage());
+        }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -2311,7 +2356,12 @@ public final class VehicleTelemetryManager {
     public final void loadMockTelemetryFromAssets() {
         java.lang.String str;
         try {
-            java.io.InputStream inputStreamOpen = this.context.getAssets().open("chery_jaecoo_j5_vehicle_data.json");
+            java.io.InputStream inputStreamOpen;
+            try {
+                inputStreamOpen = this.context.getAssets().open("wuling_almaz_vehicle_data.json");
+            } catch (java.lang.Throwable unusedAssetEx) {
+                inputStreamOpen = this.context.getAssets().open("chery_jaecoo_j5_vehicle_data.json");
+            }
             kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(inputStreamOpen, "open(...)");
             java.io.Reader inputStreamReader = new java.io.InputStreamReader(inputStreamOpen, kotlin.text.Charsets.UTF_8);
             java.io.BufferedReader bufferedReader = inputStreamReader instanceof java.io.BufferedReader ? (java.io.BufferedReader) inputStreamReader : new java.io.BufferedReader(inputStreamReader, 8192);
@@ -2631,15 +2681,15 @@ public final class VehicleTelemetryManager {
             }
         } catch (java.lang.Throwable unused) {
         }
-        arrayList.add(new com.j5evo.carlink.vehicle.VehicleTelemetryManager.VehicleDiagnosticItem("HARDWARE & SISTEM", "Prosesor / SoC", "SemiDrive X9 Octa-core Cortex-A55", false, "Chipset Automotive Cockpit Chery"));
+        arrayList.add(new com.j5evo.carlink.vehicle.VehicleTelemetryManager.VehicleDiagnosticItem("HARDWARE & SISTEM", "Prosesor / SoC", "AutoChips AC8257 / NXP i.MX6 Quad-Core Cortex-A53", false, "Chipset Smart Multimedia Wuling Almaz Pateo"));
         java.lang.String[] SUPPORTED_ABIS = android.os.Build.SUPPORTED_ABIS;
         kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(SUPPORTED_ABIS, "SUPPORTED_ABIS");
         arrayList.add(new com.j5evo.carlink.vehicle.VehicleTelemetryManager.VehicleDiagnosticItem("HARDWARE & SISTEM", "Arsitektur CPU", kotlin.collections.ArraysKt.joinToString$default(SUPPORTED_ABIS, ", ", (java.lang.CharSequence) null, (java.lang.CharSequence) null, 0, (java.lang.CharSequence) null, (kotlin.jvm.functions.Function1) null, 62, (java.lang.Object) null), false, "Spesifikasi Platform Android"));
-        arrayList.add(new com.j5evo.carlink.vehicle.VehicleTelemetryManager.VehicleDiagnosticItem("HARDWARE & SISTEM", "Kapasitas RAM", "8 GB LPDDR4X (6GB Android + 2GB Safety OS)", false, "Konfigurasi Memori HeadUnit"));
-        arrayList.add(new com.j5evo.carlink.vehicle.VehicleTelemetryManager.VehicleDiagnosticItem("HARDWARE & SISTEM", "Resolusi Layar Cockpit", "1440 × 1920 Piksel, Portrait (240 DPI)", false, "Panel Sentuh Vertikal Chery Jaecoo J5"));
+        arrayList.add(new com.j5evo.carlink.vehicle.VehicleTelemetryManager.VehicleDiagnosticItem("HARDWARE & SISTEM", "Kapasitas RAM", "2 GB LPDDR3 (Pateo Smart Multimedia OS)", false, "Konfigurasi Memori HeadUnit"));
+        arrayList.add(new com.j5evo.carlink.vehicle.VehicleTelemetryManager.VehicleDiagnosticItem("HARDWARE & SISTEM", "Resolusi Layar Cockpit", "768 × 1024 / 960 × 1280, Vertical 10.4-inch (160 DPI)", false, "Layar Sentuh Vertikal 10.4\" Wuling Almaz RS"));
         arrayList.add(new com.j5evo.carlink.vehicle.VehicleTelemetryManager.VehicleDiagnosticItem("HARDWARE & SISTEM", "Sistem Operasi", "Android " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")", false, "Android Automotive OS"));
         arrayList.add(new com.j5evo.carlink.vehicle.VehicleTelemetryManager.VehicleDiagnosticItem("HARDWARE & SISTEM", "Status Koneksi VHAL", this.isConnected ? "ONLINE (Terhubung ke Car Service Mobil)" : "STANDALONE / SIMULASI EMULATOR", false, "android.car.Car Service"));
-        arrayList.add(new com.j5evo.carlink.vehicle.VehicleTelemetryManager.VehicleDiagnosticItem("HARDWARE & SISTEM", "Sensor VHAL Terdaftar", size + " Properties Terdeteksi", false, "Total Register HAL Mobil Chery"));
+        arrayList.add(new com.j5evo.carlink.vehicle.VehicleTelemetryManager.VehicleDiagnosticItem("HARDWARE & SISTEM", "Sensor VHAL Terdaftar", size + " Properties Terdeteksi", false, "Total Register Telemetri Wuling Almaz"));
         arrayList.add(new com.j5evo.carlink.vehicle.VehicleTelemetryManager.VehicleDiagnosticItem("HARDWARE & SISTEM", "Status Garansi Pabrik", "100% AMAN (Non-Root, Read-Only User Space)", false, "Tidak memodifikasi partisi mobil"));
         return arrayList;
     }
@@ -2648,6 +2698,13 @@ public final class VehicleTelemetryManager {
     public final void stop() {
         android.car.Car car;
         try {
+            try {
+                if (this.locationManager != null && this.locationListener != null) {
+                    this.locationManager.removeUpdates(this.locationListener);
+                    this.locationManager = null;
+                    this.locationListener = null;
+                }
+            } catch (java.lang.Throwable ignoredLoc) {}
             android.os.Handler handler = this.backgroundHandler;
             if (handler != null) {
                 handler.removeCallbacks(this.periodicPollingRunnable);

@@ -4,9 +4,9 @@ package com.j5evo.carlink.license;
 /* JADX INFO: loaded from: classes2.dex */
 @kotlin.Metadata(d1 = {"\u0000\u0086\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\"\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u000e\n\u0002\u0010\t\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002JV\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020\u00042\u0006\u0010 \u001a\u00020\u000426\u0010!\u001a2\u0012\u0013\u0012\u00110#¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(&\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b('\u0012\u0004\u0012\u00020\u001c0\"Jo\u0010(\u001a\u00020\u001c2\u0006\u0010%\u001a\u00020\u00042\u0006\u0010\u001f\u001a\u00020\u00042\b\b\u0002\u0010)\u001a\u00020\u00042M\u0010!\u001aI\u0012\u0013\u0012\u00110#¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(&\u0012\u0015\u0012\u0013\u0018\u00010\u0004¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(+\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b('\u0012\u0004\u0012\u00020\u001c0*JF\u0010,\u001a\u00020\u001c2\u0006\u0010-\u001a\u00020\u000426\u0010!\u001a2\u0012\u0013\u0012\u00110#¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(&\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b('\u0012\u0004\u0012\u00020\u001c0\"J[\u0010.\u001a\u00020\u001c2S\u0010!\u001aO\u0012\u0013\u0012\u00110#¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(&\u0012\u0019\u0012\u0017\u0012\u0004\u0012\u0002000/¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(1\u0012\u0015\u0012\u0013\u0018\u00010\u0004¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(2\u0012\u0004\u0012\u00020\u001c0*J[\u00103\u001a\u00020\u001c2S\u0010!\u001aO\u0012\u0013\u0012\u00110#¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(&\u0012\u0019\u0012\u0017\u0012\u0004\u0012\u0002040/¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(5\u0012\u0015\u0012\u0013\u0018\u00010\u0004¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(2\u0012\u0004\u0012\u00020\u001c0*JF\u00106\u001a\u00020\u001c2\u0006\u0010-\u001a\u00020\u000426\u0010!\u001a2\u0012\u0013\u0012\u00110#¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(&\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b('\u0012\u0004\u0012\u00020\u001c0\"JN\u00107\u001a\u00020\u001c2\u0006\u0010-\u001a\u00020\u00042\u0006\u0010)\u001a\u00020\u000426\u0010!\u001a2\u0012\u0013\u0012\u00110#¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(&\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b('\u0012\u0004\u0012\u00020\u001c0\"J\u000e\u00108\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001eJ_\u00109\u001a\u00020\u001c2\u0006\u0010\u001f\u001a\u00020\u00042O\u0010!\u001aK\u0012\u0013\u0012\u00110#¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(&\u0012\u0015\u0012\u0013\u0018\u00010:¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(;\u0012\u0015\u0012\u0013\u0018\u00010\u0004¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(2\u0012\u0004\u0012\u00020\u001c0*J\u0010\u0010<\u001a\u00020\u00042\b\u0010=\u001a\u0004\u0018\u00010\u0004J\u000e\u0010>\u001a\u00020\u00042\u0006\u0010?\u001a\u00020@J\u000e\u0010A\u001a\u00020\u00042\u0006\u0010\u001d\u001a\u00020\u001eJ\u000e\u0010B\u001a\u00020\u00042\u0006\u0010\u001d\u001a\u00020\u001eJ\u0010\u0010C\u001a\u0004\u0018\u00010\u00042\u0006\u0010\u001d\u001a\u00020\u001eJ\u000e\u0010D\u001a\u00020\u00042\u0006\u0010\u001d\u001a\u00020\u001eJ\u000e\u0010E\u001a\u00020@2\u0006\u0010\u001d\u001a\u00020\u001eJ\u000e\u0010F\u001a\u00020\u00042\u0006\u0010\u001d\u001a\u00020\u001eJ\u000e\u0010G\u001a\u00020\u00042\u0006\u0010\u001d\u001a\u00020\u001eJ\u000e\u0010H\u001a\u00020#2\u0006\u0010\u001d\u001a\u00020\u001eJ\u000e\u0010I\u001a\u00020#2\u0006\u0010\u001d\u001a\u00020\u001eJ\u000e\u0010J\u001a\u00020#2\u0006\u0010\u001d\u001a\u00020\u001eJ\u000e\u0010K\u001a\u00020#2\u0006\u0010\u001d\u001a\u00020\u001eJ\u000e\u0010L\u001a\u00020#2\u0006\u0010\u001d\u001a\u00020\u001eJ\u000e\u0010M\u001a\u00020#2\u0006\u0010\u001d\u001a\u00020\u001eJ\u0010\u0010N\u001a\u00020O2\b\u0010=\u001a\u0004\u0018\u00010\u0004J\u000e\u0010P\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001eJX\u0010Q\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001e2\b\u0010R\u001a\u0004\u0018\u00010\u00042\u0006\u0010S\u001a\u00020#26\u0010!\u001a2\u0012\u0013\u0012\u00110#¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(&\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b('\u0012\u0004\u0012\u00020\u001c0\"JN\u0010T\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001e2\u0006\u0010U\u001a\u00020@26\u0010!\u001a2\u0012\u0013\u0012\u00110#¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(&\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b('\u0012\u0004\u0012\u00020\u001c0\"J[\u0010V\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001e2K\u0010!\u001aG\u0012\u0013\u0012\u00110#¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(&\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b('\u0012\u0013\u0012\u00110@¢\u0006\f\b$\u0012\b\b%\u0012\u0004\b\b(W\u0012\u0004\u0012\u00020\u001c0*J&\u0010X\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001e2\u0016\b\u0002\u0010!\u001a\u0010\u0012\u0004\u0012\u00020#\u0012\u0004\u0012\u00020\u001c\u0018\u00010YR\u000e\u0010\u0003\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u0014\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00040\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006Z"}, d2 = {"Lcom/j5evo/carlink/license/LicenseManager;", "", "()V", "ADMIN_PHONE", "", "ADMIN_SECRET", "BASE_API_URL", "HARDCODED_LICENSED_DEVICE_IDS", "", "JSON_MEDIA", "Lokhttp3/MediaType;", "KEY_DURATION_TYPE", "KEY_EXPIRES_AT", "KEY_IS_ACTIVATED", "KEY_IS_ADMIN", "KEY_LICENSE_KEY", "KEY_TRIAL_ACTIVE", "KEY_TRIAL_EXPIRED", "KEY_TRIAL_START_TIME", "KEY_USER_NAME", "KEY_USER_PHONE", "PREFS_NAME", "TAG", "httpClient", "Lokhttp3/OkHttpClient;", "mainHandler", "Landroid/os/Handler;", "activateLicense", "", "context", "Landroid/content/Context;", androidx.autofill.HintConstants.AUTOFILL_HINT_PHONE, "licenseKey", "callback", "Lkotlin/Function2;", "", "Lkotlin/ParameterName;", androidx.autofill.HintConstants.AUTOFILL_HINT_NAME, "success", "message", "adminAddLicense", "durationType", "Lkotlin/Function3;", "generatedKey", "adminDeleteLicense", "licenseId", "adminGetLicenses", "", "Lcom/j5evo/carlink/license/CarlinkLicenseItem;", "licenses", "error", "adminGetTrialList", "Lcom/j5evo/carlink/license/CarlinkTrialItem;", "list", "adminResetDevice", "adminUpdateDuration", "clearLocalLicense", "fetchMemberProfile", "Lorg/json/JSONObject;", "memberJson", "formatExpiryDate", "isoStr", "formatTrialDuration", "remMinutes", "", "getDeviceId", "getDurationType", "getExpiresAt", "getLicenseKey", "getRemainingTrialMinutes", "getUserName", "getUserPhone", "isAccessAllowed", "isActivated", "isAdmin", "isHardcodedLicensed", "isLicenseExpired", "isTrialActive", "parseIsoDateMs", "", "resetLocalTrial", "resetServerTrial", "deviceId", "resetAll", "setTrialDuration", "minutes", "startOrCheckTrial", "remainingMinutes", "syncLicenseWithServer", "Lkotlin/Function1;", "app_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class LicenseManager {
-    public static final java.lang.String ADMIN_PHONE = "081322368883";
-    public static final java.lang.String ADMIN_SECRET = "J5EVO_CARLINK_SEC_2026_GHANY";
-    public static final java.lang.String BASE_API_URL = "https://j5evo.id";
+    public static final java.lang.String ADMIN_PHONE = "085692042003";
+    public static final java.lang.String ADMIN_SECRET = "WALI_CARLINK_ID2535";
+    public static final java.lang.String BASE_API_URL = "https://carlink.almazindonesia.id";
     private static final java.lang.String KEY_DURATION_TYPE = "key_duration_type";
     private static final java.lang.String KEY_EXPIRES_AT = "key_expires_at";
     private static final java.lang.String KEY_IS_ACTIVATED = "key_is_activated";
@@ -17,7 +17,7 @@ public final class LicenseManager {
     private static final java.lang.String KEY_TRIAL_START_TIME = "key_trial_start_time";
     private static final java.lang.String KEY_USER_NAME = "key_user_name";
     private static final java.lang.String KEY_USER_PHONE = "key_user_phone";
-    private static final java.lang.String PREFS_NAME = "j5evo_license_prefs";
+    private static final java.lang.String PREFS_NAME = "wali_carlink_license_prefs";
     private static final java.lang.String TAG = "LicenseManager";
     public static final com.j5evo.carlink.license.LicenseManager INSTANCE = new com.j5evo.carlink.license.LicenseManager();
     private static final okhttp3.OkHttpClient httpClient = new okhttp3.OkHttpClient.Builder().connectTimeout(10, java.util.concurrent.TimeUnit.SECONDS).readTimeout(15, java.util.concurrent.TimeUnit.SECONDS).build();
@@ -37,7 +37,7 @@ public final class LicenseManager {
         if (zContains) {
             android.content.SharedPreferences sharedPreferences = context.getSharedPreferences(PREFS_NAME, 0);
             if (!sharedPreferences.getBoolean(KEY_IS_ACTIVATED, false)) {
-                sharedPreferences.edit().putBoolean(KEY_IS_ACTIVATED, true).putString(KEY_USER_NAME, "Ghany").putString(KEY_USER_PHONE, ADMIN_PHONE).putString(KEY_LICENSE_KEY, "J5EVO-VIP-DEV-LIFETIME").putBoolean(KEY_IS_ADMIN, true).apply();
+                sharedPreferences.edit().putBoolean(KEY_IS_ACTIVATED, true).putString(KEY_USER_NAME, "Ghany").putString(KEY_USER_PHONE, ADMIN_PHONE).putString(KEY_LICENSE_KEY, "WALI-VIP-DEV-LIFETIME").putBoolean(KEY_IS_ADMIN, true).apply();
             }
         }
         return zContains;
@@ -227,7 +227,7 @@ public final class LicenseManager {
                 org.json.JSONObject jSONObject = new org.json.JSONObject();
                 jSONObject.put("license_key", upperCase);
                 jSONObject.put("device_id", deviceId);
-                okhttp3.Request.Builder builderUrl = new okhttp3.Request.Builder().url("https://j5evo.id/api/carlink/verify");
+                okhttp3.Request.Builder builderUrl = new okhttp3.Request.Builder().url("https://carlink.almazindonesia.id/api/carlink/verify");
                 okhttp3.RequestBody.Companion companion = okhttp3.RequestBody.INSTANCE;
                 java.lang.String string2 = jSONObject.toString();
                 kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(string2, "toString(...)");
@@ -509,7 +509,7 @@ public final class LicenseManager {
         java.lang.String deviceId = getDeviceId(context);
         org.json.JSONObject jSONObject = new org.json.JSONObject();
         jSONObject.put("device_id", deviceId);
-        okhttp3.Request.Builder builderUrl = new okhttp3.Request.Builder().url("https://j5evo.id/api/carlink/trial");
+        okhttp3.Request.Builder builderUrl = new okhttp3.Request.Builder().url("https://carlink.almazindonesia.id/api/carlink/trial");
         okhttp3.RequestBody.Companion companion = okhttp3.RequestBody.INSTANCE;
         java.lang.String string = jSONObject.toString();
         kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
@@ -653,7 +653,7 @@ public final class LicenseManager {
         jSONObject.put(androidx.autofill.HintConstants.AUTOFILL_HINT_PHONE, kotlin.text.StringsKt.trim((java.lang.CharSequence) str).toString());
         jSONObject.put("license_key", upperCase);
         jSONObject.put("device_id", deviceId);
-        okhttp3.Request.Builder builderUrl = new okhttp3.Request.Builder().url("https://j5evo.id/api/carlink/activate");
+        okhttp3.Request.Builder builderUrl = new okhttp3.Request.Builder().url("https://carlink.almazindonesia.id/api/carlink/activate");
         okhttp3.RequestBody.Companion companion = okhttp3.RequestBody.INSTANCE;
         java.lang.String string = jSONObject.toString();
         kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
@@ -788,7 +788,7 @@ public final class LicenseManager {
 
     public final void adminGetLicenses(kotlin.jvm.functions.Function3<? super java.lang.Boolean, ? super java.util.List<com.j5evo.carlink.license.CarlinkLicenseItem>, ? super java.lang.String, kotlin.Unit> callback) {
         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(callback, "callback");
-        httpClient.newCall(new okhttp3.Request.Builder().url("https://j5evo.id/api/carlink/admin/licenses").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET).get().build()).enqueue(new com.j5evo.carlink.license.LicenseManager.C05911(callback));
+        httpClient.newCall(new okhttp3.Request.Builder().url("https://carlink.almazindonesia.id/api/carlink/admin/licenses").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET).get().build()).enqueue(new com.j5evo.carlink.license.LicenseManager.C05911(callback));
     }
 
     /* JADX INFO: renamed from: com.j5evo.carlink.license.LicenseManager$adminGetLicenses$1, reason: invalid class name and case insensitive filesystem */
@@ -939,7 +939,7 @@ public final class LicenseManager {
         jSONObject.put(androidx.autofill.HintConstants.AUTOFILL_HINT_NAME, kotlin.text.StringsKt.trim((java.lang.CharSequence) name).toString());
         jSONObject.put(androidx.autofill.HintConstants.AUTOFILL_HINT_PHONE, kotlin.text.StringsKt.trim((java.lang.CharSequence) phone).toString());
         jSONObject.put("duration_type", durationType);
-        okhttp3.Request.Builder builderHeader = new okhttp3.Request.Builder().url("https://j5evo.id/api/carlink/admin/licenses/add").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET);
+        okhttp3.Request.Builder builderHeader = new okhttp3.Request.Builder().url("https://carlink.almazindonesia.id/api/carlink/admin/licenses/add").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET);
         okhttp3.RequestBody.Companion companion = okhttp3.RequestBody.INSTANCE;
         java.lang.String string = jSONObject.toString();
         kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
@@ -1050,7 +1050,7 @@ public final class LicenseManager {
         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(callback, "callback");
         org.json.JSONObject jSONObject = new org.json.JSONObject();
         jSONObject.put("license_id", licenseId);
-        okhttp3.Request.Builder builderHeader = new okhttp3.Request.Builder().url("https://j5evo.id/api/carlink/admin/licenses/reset-device").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET);
+        okhttp3.Request.Builder builderHeader = new okhttp3.Request.Builder().url("https://carlink.almazindonesia.id/api/carlink/admin/licenses/reset-device").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET);
         okhttp3.RequestBody.Companion companion = okhttp3.RequestBody.INSTANCE;
         java.lang.String string = jSONObject.toString();
         kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
@@ -1163,7 +1163,7 @@ public final class LicenseManager {
         org.json.JSONObject jSONObject = new org.json.JSONObject();
         jSONObject.put("license_id", licenseId);
         jSONObject.put("duration_type", durationType);
-        okhttp3.Request.Builder builderHeader = new okhttp3.Request.Builder().url("https://j5evo.id/api/carlink/admin/licenses/update-duration").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET);
+        okhttp3.Request.Builder builderHeader = new okhttp3.Request.Builder().url("https://carlink.almazindonesia.id/api/carlink/admin/licenses/update-duration").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET);
         okhttp3.RequestBody.Companion companion = okhttp3.RequestBody.INSTANCE;
         java.lang.String string = jSONObject.toString();
         kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
@@ -1259,7 +1259,7 @@ public final class LicenseManager {
         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(callback, "callback");
         org.json.JSONObject jSONObject = new org.json.JSONObject();
         jSONObject.put("license_id", licenseId);
-        okhttp3.Request.Builder builderHeader = new okhttp3.Request.Builder().url("https://j5evo.id/api/carlink/admin/licenses/delete").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET);
+        okhttp3.Request.Builder builderHeader = new okhttp3.Request.Builder().url("https://carlink.almazindonesia.id/api/carlink/admin/licenses/delete").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET);
         okhttp3.RequestBody.Companion companion = okhttp3.RequestBody.INSTANCE;
         java.lang.String string = jSONObject.toString();
         kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
@@ -1374,7 +1374,7 @@ public final class LicenseManager {
             kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
             strReplace = "0" + strSubstring;
         }
-        httpClient.newCall(new okhttp3.Request.Builder().url("https://j5evo.id/api/members/" + strReplace).get().build()).enqueue(new com.j5evo.carlink.license.LicenseManager.C05951(callback));
+        httpClient.newCall(new okhttp3.Request.Builder().url("https://carlink.almazindonesia.id/api/members/" + strReplace).get().build()).enqueue(new com.j5evo.carlink.license.LicenseManager.C05951(callback));
     }
 
     /* JADX INFO: renamed from: com.j5evo.carlink.license.LicenseManager$fetchMemberProfile$1, reason: invalid class name and case insensitive filesystem */
@@ -1392,7 +1392,7 @@ public final class LicenseManager {
         public static final void onFailure$lambda$0(kotlin.jvm.functions.Function3 callback, java.io.IOException e) {
             kotlin.jvm.internal.Intrinsics.checkNotNullParameter(callback, "$callback");
             kotlin.jvm.internal.Intrinsics.checkNotNullParameter(e, "$e");
-            callback.invoke(false, null, "Gagal menghubungi j5evo.id: " + e.getMessage());
+            callback.invoke(false, null, "Gagal menghubungi carlink.almazindonesia.id: " + e.getMessage());
         }
 
         @Override // okhttp3.Callback
@@ -1432,7 +1432,7 @@ public final class LicenseManager {
                     });
                     return;
                 }
-                final java.lang.String strOptString = jSONObject.optString("error", "Nomor HP belum terdaftar sebagai anggota di j5evo.id.");
+                final java.lang.String strOptString = jSONObject.optString("error", "Nomor HP belum terdaftar sebagai anggota di carlink.almazindonesia.id.");
                 android.os.Handler handler2 = com.j5evo.carlink.license.LicenseManager.mainHandler;
                 final kotlin.jvm.functions.Function3<java.lang.Boolean, org.json.JSONObject, java.lang.String, kotlin.Unit> function4 = this.$callback;
                 handler2.post(new java.lang.Runnable() { // from class: com.j5evo.carlink.license.LicenseManager$fetchMemberProfile$1$$ExternalSyntheticLambda1
@@ -1477,7 +1477,7 @@ public final class LicenseManager {
         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(callback, "callback");
         org.json.JSONObject jSONObject = new org.json.JSONObject();
         jSONObject.put("duration_minutes", minutes);
-        okhttp3.Request.Builder builderHeader = new okhttp3.Request.Builder().url("https://j5evo.id/api/carlink/admin/trial/config").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET);
+        okhttp3.Request.Builder builderHeader = new okhttp3.Request.Builder().url("https://carlink.almazindonesia.id/api/carlink/admin/trial/config").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET);
         okhttp3.RequestBody.Companion companion = okhttp3.RequestBody.INSTANCE;
         java.lang.String string = jSONObject.toString();
         kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
@@ -1573,7 +1573,7 @@ public final class LicenseManager {
         } else if (deviceId != null) {
             jSONObject.put("device_id", deviceId);
         }
-        okhttp3.Request.Builder builderHeader = new okhttp3.Request.Builder().url("https://j5evo.id/api/carlink/admin/trial/reset").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET);
+        okhttp3.Request.Builder builderHeader = new okhttp3.Request.Builder().url("https://carlink.almazindonesia.id/api/carlink/admin/trial/reset").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET);
         okhttp3.RequestBody.Companion companion = okhttp3.RequestBody.INSTANCE;
         java.lang.String string = jSONObject.toString();
         kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
@@ -1671,7 +1671,7 @@ public final class LicenseManager {
 
     public final void adminGetTrialList(kotlin.jvm.functions.Function3<? super java.lang.Boolean, ? super java.util.List<com.j5evo.carlink.license.CarlinkTrialItem>, ? super java.lang.String, kotlin.Unit> callback) {
         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(callback, "callback");
-        httpClient.newCall(new okhttp3.Request.Builder().url("https://j5evo.id/api/carlink/admin/trial/list").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET).get().build()).enqueue(new com.j5evo.carlink.license.LicenseManager.C05921(callback));
+        httpClient.newCall(new okhttp3.Request.Builder().url("https://carlink.almazindonesia.id/api/carlink/admin/trial/list").header("X-Admin-Phone", ADMIN_PHONE).header("X-Admin-Secret", ADMIN_SECRET).get().build()).enqueue(new com.j5evo.carlink.license.LicenseManager.C05921(callback));
     }
 
     /* JADX INFO: renamed from: com.j5evo.carlink.license.LicenseManager$adminGetTrialList$1, reason: invalid class name and case insensitive filesystem */

@@ -1,0 +1,339 @@
+{
+  "metadata": {
+    "vehicle_brand": "Wuling",
+    "vehicle_model": "Almaz RS Pro / Turbo CVT",
+    "sgmw_platform_code": "CN210M",
+    "powertrain_type": "1.5L Turbocharged DOHC 4-Cylinder Petrol (140 HP / 250 Nm) + CVT",
+    "recorded_timestamp": "2026-11-27T10:00:00+07:00",
+    "hardware_soc": "AutoChips AC8257 / NXP i.MX6 Quad-Core Cortex-A53",
+    "hardware_ram": "2 GB LPDDR3 (Pateo Smart Multimedia OS)",
+    "display_resolution": "768x1024 / 960x1280 Portrait Vertical Touchscreen 10.4-inch (160 DPI)",
+    "os_version": "Android 7.1.1 Nougat (API 25)",
+    "vhal_interface": "Pateo Multimedia Gateway / Android Location GPS Telemetry",
+    "smart_ecosystem": "WIND (Wuling Indonesian Command) & Wuling IoV",
+    "community": "WALI - Wuling Almaz Indonesia"
+  },
+  "telemetry_categories": [
+    {
+      "category_name": "Transmisi & Drivetrain",
+      "category_id": "drivetrain",
+      "properties": [
+        {
+          "name": "Posisi Tuas Transmisi (CVT Gear)",
+          "key": "gear_position",
+          "property_id_hex": "0x21401045",
+          "property_id_dec": 557846597,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 1,
+          "current_label": "P",
+          "options": [
+            { "value": 0, "code": "INIT", "label": "Initial", "description": "Status inisialisasi modul TCU CVT" },
+            { "value": 1, "code": "P", "label": "Parkir (Park)", "description": "Transmisi terkunci secara mekanis" },
+            { "value": 2, "code": "R", "label": "Mundur (Reverse)", "description": "Arah mundur aktif, kamera 360°/mundur aktif" },
+            { "value": 3, "code": "N", "label": "Netral (Neutral)", "description": "Kopling CVT bebas tanpa beban putar" },
+            { "value": 4, "code": "D", "label": "Maju (Drive)", "description": "Mode berkendara normal maju transmisi CVT" },
+            { "value": 5, "code": "S", "label": "Sport / Manual", "description": "Mode Sport responsif atau simulasi 8-percepatan manual" }
+          ],
+          "notes": "Posisi transmisi CVT Almaz RS (P-R-N-D-S)."
+        },
+        {
+          "name": "Kecepatan Kendaraan (GPS / Wheel Speed)",
+          "key": "vehicle_speed",
+          "property_id_hex": "0x11600207",
+          "property_id_dec": 291504647,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "km/h",
+          "current_value": 0,
+          "range": { "min": 0, "max": 220, "step": 1 },
+          "notes": "Kecepatan kendaraan dibaca secara real-time melalui GPS Location Manager bawaan Head Unit Wuling Almaz."
+        },
+        {
+          "name": "Rem Parkir Elektrik & AVH (EPB / Auto Vehicle Hold)",
+          "key": "parking_brake",
+          "property_id_hex": "0x11200402",
+          "property_id_dec": 287310850,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 1,
+          "current_label": "APPLIED",
+          "options": [
+            { "value": 0, "code": "RELEASED", "label": "Rilis (Disengaged)", "description": "Rem tangan tidak aktif" },
+            { "value": 1, "code": "APPLIED", "label": "Aktif (Engaged)", "description": "Rem tangan terkunci aktif" },
+            { "value": 2, "code": "AVH_ACTIVE", "label": "Auto Vehicle Hold Aktif", "description": "Mobil berhenti aman di lampu merah" }
+          ],
+          "notes": "Rem parkir elektrik EPB dengan fitur Auto Vehicle Holding (AVH) khas Almaz RS."
+        },
+        {
+          "name": "Odometer Total",
+          "key": "odometer_km",
+          "property_id_hex": "0x11600204",
+          "property_id_dec": 291504644,
+          "data_type": "FLOAT",
+          "is_realtime": false,
+          "update_type": "POLLING_1S",
+          "unit": "km",
+          "current_value": 12450.0,
+          "range": { "min": 0.0, "max": 999999.0, "step": 0.1 },
+          "notes": "Total jarak tempuh kendaraan Wuling Almaz."
+        },
+        {
+          "name": "Jarak Tempuh Trip A",
+          "key": "trip_a_km",
+          "property_id_hex": "0x21401316",
+          "property_id_dec": 557847318,
+          "data_type": "FLOAT",
+          "is_realtime": false,
+          "update_type": "POLLING_1S",
+          "unit": "km",
+          "current_value": 248.5,
+          "range": { "min": 0.0, "max": 9999.9, "step": 0.1 },
+          "notes": "Jarak tempuh trip A MID Almaz."
+        }
+      ]
+    },
+    {
+      "category_name": "Bahan Bakar & Mesin 1.5L Turbo",
+      "category_id": "engine_powertrain",
+      "properties": [
+        {
+          "name": "Kapasitas Bahan Bakar (Fuel Level %)",
+          "key": "fuel_soc_percent",
+          "property_id_hex": "0x11600101",
+          "property_id_dec": 291504385,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "%",
+          "current_value": 75.0,
+          "range": { "min": 0.0, "max": 100.0, "step": 0.5 },
+          "notes": "Persentase sisa bahan bakar tangki Almaz (Kapasitas total tangki 52 Liter)."
+        },
+        {
+          "name": "Estimasi Jarak Tempuh (Fuel Cruising Range)",
+          "key": "fuel_cruising_range",
+          "property_id_hex": "0x11600103",
+          "property_id_dec": 291504387,
+          "data_type": "INT",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "km",
+          "current_value": 485,
+          "range": { "min": 0, "max": 900, "step": 1 },
+          "notes": "Sisa estimasi jelajah jarak tempuh berdasarkan konsumsi bahan bakar rata-rata."
+        },
+        {
+          "name": "Suhu Pendingin Mesin (Coolant Temp)",
+          "key": "engine_coolant_temp",
+          "property_id_hex": "0x11600102",
+          "property_id_dec": 291504386,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "POLLING_1S",
+          "unit": "°C",
+          "current_value": 88.0,
+          "range": { "min": 40.0, "max": 120.0, "step": 1.0 },
+          "notes": "Suhu kerja optimal mesin 1.5L Turbo Almaz berkisar antara 85°C - 92°C."
+        },
+        {
+          "name": "Tegangan Aki Kendaraan (Battery Voltage 12V)",
+          "key": "battery_12v_voltage",
+          "property_id_hex": "0x11600105",
+          "property_id_dec": 291504389,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "POLLING_1S",
+          "unit": "V",
+          "current_value": 14.1,
+          "range": { "min": 10.0, "max": 16.0, "step": 0.1 },
+          "notes": "Tegangan alternator saat mesin hidup normal (13.8V - 14.4V)."
+        }
+      ]
+    },
+    {
+      "category_name": "Tekanan Ban (TPMS - Tire Pressure Monitoring System)",
+      "category_id": "tpms",
+      "properties": [
+        {
+          "name": "Tekanan Ban Depan Kiri (FL)",
+          "key": "tpms_front_left_psi",
+          "property_id_hex": "0x11600301",
+          "property_id_dec": 291504897,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "psi",
+          "current_value": 33.5,
+          "range": { "min": 20.0, "max": 50.0, "step": 0.1 },
+          "notes": "Sensor TPMS nirkabel velg standar Almaz RS (Rekomendasi dingin 33-35 PSI)."
+        },
+        {
+          "name": "Tekanan Ban Depan Kanan (FR)",
+          "key": "tpms_front_right_psi",
+          "property_id_hex": "0x11600302",
+          "property_id_dec": 291504898,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "psi",
+          "current_value": 33.5,
+          "range": { "min": 20.0, "max": 50.0, "step": 0.1 },
+          "notes": "Sensor TPMS Depan Kanan."
+        },
+        {
+          "name": "Tekanan Ban Belakang Kiri (RL)",
+          "key": "tpms_rear_left_psi",
+          "property_id_hex": "0x11600303",
+          "property_id_dec": 291504899,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "psi",
+          "current_value": 34.0,
+          "range": { "min": 20.0, "max": 50.0, "step": 0.1 },
+          "notes": "Sensor TPMS Belakang Kiri."
+        },
+        {
+          "name": "Tekanan Ban Belakang Kanan (RR)",
+          "key": "tpms_rear_right_psi",
+          "property_id_hex": "0x11600304",
+          "property_id_dec": 291504900,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "psi",
+          "current_value": 34.0,
+          "range": { "min": 20.0, "max": 50.0, "step": 0.1 },
+          "notes": "Sensor TPMS Belakang Kanan."
+        }
+      ]
+    },
+    {
+      "category_name": "AC & Kenyamanan Kabin (Pateo Climate Control)",
+      "category_id": "hvac",
+      "properties": [
+        {
+          "name": "Status AC (Kompresor)",
+          "key": "hvac_ac_state",
+          "property_id_hex": "0x11200501",
+          "property_id_dec": 287311105,
+          "data_type": "BOOLEAN",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "bool",
+          "current_value": true,
+          "notes": "Integrasi sistem pendingin udara yang terhubung ke kontrol layar vertikal 10.4 inch Pateo."
+        },
+        {
+          "name": "Kecepatan Blower Kipas Kabin",
+          "key": "hvac_fan_speed",
+          "property_id_hex": "0x11400502",
+          "property_id_dec": 289408258,
+          "data_type": "INT",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "step",
+          "current_value": 2,
+          "range": { "min": 0, "max": 8, "step": 1 },
+          "notes": "Tingkat hembusan blower AC (0 = Off sampai 8 = Max)."
+        },
+        {
+          "name": "Suhu Setelan AC Kabin",
+          "key": "hvac_temp_set",
+          "property_id_hex": "0x11600503",
+          "property_id_dec": 291505411,
+          "data_type": "FLOAT",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "°C",
+          "current_value": 22.0,
+          "range": { "min": 16.0, "max": 32.0, "step": 0.5 },
+          "notes": "Setelan suhu thermostat otomatis AC Almaz RS."
+        },
+        {
+          "name": "Suhu Aktual Kabin",
+          "key": "cabin_ambient_temp",
+          "property_id_hex": "0x11600504",
+          "property_id_dec": 291505412,
+          "data_type": "FLOAT",
+          "is_realtime": false,
+          "update_type": "POLLING_2S",
+          "unit": "°C",
+          "current_value": 24.0,
+          "range": { "min": 10.0, "max": 45.0, "step": 0.5 },
+          "notes": "Sensor termal interior kabin."
+        }
+      ]
+    },
+    {
+      "category_name": "Lampu, Sein, & Fitur Keselamatan",
+      "category_id": "safety_lights",
+      "properties": [
+        {
+          "name": "Lampu Sein (Turn Signal Indicator)",
+          "key": "turn_signal_state",
+          "property_id_hex": "0x11400e01",
+          "property_id_dec": 289410561,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 0,
+          "current_label": "NONE",
+          "options": [
+            { "value": 0, "code": "NONE", "label": "Mati", "description": "Lampu sein tidak aktif" },
+            { "value": 1, "code": "LEFT", "label": "Sein Kiri", "description": "Lampu sein kiri berkedip" },
+            { "value": 2, "code": "RIGHT", "label": "Sein Kanan", "description": "Lampu sein kanan berkedip" }
+          ],
+          "notes": "Indikator sein aktif."
+        },
+        {
+          "name": "Lampu Hazard",
+          "key": "hazard_lights",
+          "property_id_hex": "0x11400e03",
+          "property_id_dec": 289410563,
+          "data_type": "ENUM",
+          "is_realtime": true,
+          "update_type": "EVENT_PUSH",
+          "unit": "enum",
+          "current_value": 0,
+          "current_label": "OFF",
+          "options": [
+            { "value": 0, "code": "OFF", "label": "Mati (OFF)", "description": "Lampu hazard tidak aktif" },
+            { "value": 1, "code": "ON", "label": "Aktif (ON)", "description": "Lampu hazard berkedip" }
+          ],
+          "notes": "Lampu darurat hazard."
+        }
+      ]
+    }
+  ],
+  "emulator_mock_profile": {
+    "description": "Profil konfigurasi bawaan Wuling Almaz RS untuk Head Unit Pateo Android 7.1.1 dan pengujian offline",
+    "speed_simulation_curve_kmh": [0, 18, 35, 52, 68, 85, 62, 40, 20, 0],
+    "default_gear": 1,
+    "default_drive_mode": 1,
+    "default_soc_percent": 75.0,
+    "default_range_km": 485,
+    "default_odometer_km": 12450.0,
+    "default_tpms_psi": {
+      "fl": 33.5,
+      "fr": 33.5,
+      "rl": 34.0,
+      "rr": 34.0
+    },
+    "default_hvac": {
+      "is_ac_on": true,
+      "fan_speed": 2,
+      "set_temp_c": 22.0,
+      "cabin_temp_c": 24.0
+    },
+    "default_turn_signal": "NONE",
+    "default_hazard_lights": false
+  }
+}

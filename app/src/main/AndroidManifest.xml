@@ -87,6 +87,7 @@
             android:theme="@style/Theme.J5EvoCarlink.Car"
             android:name="com.j5evo.carlink.car.CarMainActivity"
             android:exported="true"
+            android:screenOrientation="portrait"
             android:configChanges="screenSize|orientation|keyboardHidden|keyboard"/>
         <activity
             android:theme="@style/Theme.J5EvoCarlink"

@@ -78,7 +78,7 @@
             android:id="@+id/tv_item_license_key"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="J5-XXXX-YYYY"
+            android:text="WALI-XXXX-YYYY"
             android:layout_weight="1"
             android:fontFamily="monospace"/>
         <Button

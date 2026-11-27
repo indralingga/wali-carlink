@@ -1,3 +1,3 @@
-rootProject.name = 'J5Evo Carlink'
+rootProject.name = 'WALI Carlink'
 
-include 'app'
+include ':app'

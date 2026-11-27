@@ -99,7 +99,7 @@ public final class MemberCardLoader {
             if (!z || jSONObject == null) {
                 kotlin.jvm.functions.Function1<java.lang.String, kotlin.Unit> function1 = this.$onError;
                 if (str == null) {
-                    str = "Nomor HP belum terdaftar di j5evo.id";
+                    str = "Nomor HP belum terdaftar di carlink.almazindonesia.id";
                 }
                 function1.invoke(str);
                 return;
@@ -126,8 +126,8 @@ public final class MemberCardLoader {
                 } catch (java.lang.Exception unused) {
                 }
             }
-            this.$onLoading.invoke("Menghubungi j5evo.id...");
-            final java.lang.String str2 = "https://j5evo.id/cards/" + strOptString + ".png";
+            this.$onLoading.invoke("Menghubungi carlink.almazindonesia.id...");
+            final java.lang.String str2 = "https://carlink.almazindonesia.id/cards/" + strOptString + ".png";
             final kotlin.jvm.functions.Function1<android.graphics.Bitmap, kotlin.Unit> function2 = this.$onReady;
             final kotlin.jvm.functions.Function1<java.lang.String, kotlin.Unit> function3 = this.$onLoading;
             final android.content.Context context2 = this.$context;
@@ -221,7 +221,7 @@ public final class MemberCardLoader {
         webView.getSettings().setLoadsImagesAutomatically(true);
         webView.getSettings().setDatabaseEnabled(true);
         webView.getSettings().setMixedContentMode(0);
-        webView.getSettings().setUserAgentString("Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 J5EvoCarLink");
+        webView.getSettings().setUserAgentString("Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 WALICarLink");
         webView.addJavascriptInterface(new com.j5evo.carlink.license.MemberCardLoader$generateViaBackgroundWebView$1$1(booleanRef, runnable, cacheFile, onReady, container, webView, onError), "AndroidCardBridge");
         webView.setWebViewClient(new android.webkit.WebViewClient() { // from class: com.j5evo.carlink.license.MemberCardLoader$generateViaBackgroundWebView$1$2
             @Override // android.webkit.WebViewClient
@@ -234,7 +234,7 @@ public final class MemberCardLoader {
             }
         });
         container.addView(webView);
-        webView.loadUrl("https://j5evo.id/profil?lookup=" + android.net.Uri.encode(lookupQuery));
+        webView.loadUrl("https://carlink.almazindonesia.id/profil?lookup=" + android.net.Uri.encode(lookupQuery));
     }
 
     /* JADX INFO: Access modifiers changed from: private */

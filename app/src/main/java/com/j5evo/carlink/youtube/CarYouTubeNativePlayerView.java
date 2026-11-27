@@ -180,7 +180,7 @@ public class CarYouTubeNativePlayerView extends FrameLayout implements TextureVi
         tvVideoTitle.setTextColor(Color.WHITE);
         tvVideoTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         tvVideoTitle.setTypeface(Typeface.DEFAULT_BOLD);
-        tvVideoTitle.setText("J5 Evo Native YouTube Player");
+        tvVideoTitle.setText("WALI Carlink Native YouTube Player");
         tvVideoTitle.setSingleLine(true);
         topBar.addView(tvVideoTitle);
 
@@ -292,7 +292,7 @@ public class CarYouTubeNativePlayerView extends FrameLayout implements TextureVi
         card.addView(tvDrivingTitle);
 
         TextView desc = new TextView(context);
-        desc.setText("Layar video dinonaktifkan demi keselamatan saat mobil melaju.\nAudio tetap diputar melalui sistem speaker kabin Jaecoo J5.");
+        desc.setText("Layar video dinonaktifkan demi keselamatan saat mobil melaju.\nAudio tetap diputar melalui sistem speaker kabin Wuling Almaz.");
         desc.setTextColor(Color.parseColor("#90A4AE"));
         desc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         desc.setGravity(Gravity.CENTER);
@@ -357,7 +357,7 @@ public class CarYouTubeNativePlayerView extends FrameLayout implements TextureVi
         catRow.setPadding(0, 12, 0, 12);
 
         addCategoryPill(catRow, "🎵 Musik", "music");
-        addCategoryPill(catRow, "🚙 Chery J5", "jaecoo");
+        addCategoryPill(catRow, "🚗 Wuling Almaz", "wuling");
         addCategoryPill(catRow, "📰 Berita", "news");
         addCategoryPill(catRow, "🎙️ Podcast", "podcast");
 

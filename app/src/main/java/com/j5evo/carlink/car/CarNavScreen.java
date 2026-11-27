@@ -489,8 +489,8 @@ public final class CarNavScreen extends androidx.car.app.Screen implements andro
         paint6.setColor(android.graphics.Color.parseColor("#4A6080"));
         paint6.setTextSize(kotlin.ranges.RangesKt.coerceIn(0.03f * w, 10.0f, 15.0f));
         paint6.setAntiAlias(true);
-        c.drawText("@j5evo", 24.0f, 0.935f * h, paint6);
-        c.drawText("j5evo.id", 24.0f, 0.962f * h, paint6);
+        c.drawText("@almazindonesia", 24.0f, 0.935f * h, paint6);
+        c.drawText("carlink.almazindonesia.id", 24.0f, 0.962f * h, paint6);
     }
 
     private final void renderLandscape(android.graphics.Canvas c, float w, float h, float cx, java.lang.String timeStr, java.lang.String dateStr) {

@@ -2933,7 +2933,7 @@ public final class CarMainActivity extends com.google.android.apps.auto.sdk.CarA
             } else {
                 java.lang.String str4 = artistName;
                 if (kotlin.text.StringsKt.isBlank(str4)) {
-                    str4 = "Jaecoo J5 Player";
+                    str4 = "WALI Almaz Player";
                 }
                 str2 = str4;
             }
@@ -3040,7 +3040,7 @@ public final class CarMainActivity extends com.google.android.apps.auto.sdk.CarA
         } else {
             java.lang.String str4 = artistName;
             if (kotlin.text.StringsKt.isBlank(str4)) {
-                str4 = "Jaecoo J5 Player";
+                str4 = "WALI Almaz Player";
             }
             str2 = str4;
         }
@@ -5395,7 +5395,7 @@ public final class CarMainActivity extends com.google.android.apps.auto.sdk.CarA
             android.widget.Toast.makeText(carMainActivity, "Wallpaper galeri HP aktif!", 0).show();
             return;
         }
-        android.widget.Toast.makeText(carMainActivity, "Belum ada foto galeri. Buka aplikasi J5 Evo Link di HP untuk memilih foto.", 1).show();
+        android.widget.Toast.makeText(carMainActivity, "Belum ada foto galeri. Buka aplikasi WALI Carlink di HP untuk memilih foto.", 1).show();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -6017,7 +6017,7 @@ public final class CarMainActivity extends com.google.android.apps.auto.sdk.CarA
         com.j5evo.carlink.utils.CarSettingsManager.INSTANCE.setAppTheme(carMainActivity, com.j5evo.carlink.utils.CarSettingsManager.THEME_CUSTOM_2);
         this$0.updateInCarThemeUi();
         this$0.applyAppTheme();
-        android.widget.Toast.makeText(carMainActivity, "🌌 Tema Custom 2 (Jaecoo Neon Night) diaktifkan", 0).show();
+        android.widget.Toast.makeText(carMainActivity, "🌌 Tema Custom 2 (WALI Neon Night) diaktifkan", 0).show();
     }
 
     private final void selectDashboardThemeInCar(com.j5evo.carlink.theme.DashboardTheme theme) {
@@ -6101,7 +6101,7 @@ public final class CarMainActivity extends com.google.android.apps.auto.sdk.CarA
                     kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException("tvCfgBgCurrent");
                     textView5 = null;
                 }
-                textView5.setText("Mode Latar Belakang: Sketsa Jaecoo J5");
+                textView5.setText("Mode Latar Belakang: Siluet Wuling Almaz RS");
             } else {
                 android.widget.TextView textView6 = this.tvCfgSketchStatus;
                 if (textView6 == null) {
@@ -7251,7 +7251,7 @@ public final class CarMainActivity extends com.google.android.apps.auto.sdk.CarA
     /* JADX INFO: Access modifiers changed from: private */
     public static final void initCustomGlassDashboards$lambda$161(com.j5evo.carlink.car.CarMainActivity this$0, android.view.View view) {
         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(this$0, "this$0");
-        android.widget.Toast.makeText(this$0, "Main Dashboard (Jaecoo J5 EV)", 0).show();
+        android.widget.Toast.makeText(this$0, "Main Dashboard (Wuling Almaz RS)", 0).show();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -9818,7 +9818,7 @@ public final class CarMainActivity extends com.google.android.apps.auto.sdk.CarA
     /* JADX INFO: Access modifiers changed from: private */
     public static final void setupYouTube$lambda$234(com.j5evo.carlink.car.CarMainActivity this$0, android.view.View view) {
         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(this$0, "this$0");
-        this$0.openYouTubePlayer("https://www.youtube.com/results?search_query=jaecoo+j5");
+        this$0.openYouTubePlayer("https://www.youtube.com/results?search_query=wuling+almaz+rs+tips+review");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -15133,7 +15133,7 @@ public final class CarMainActivity extends com.google.android.apps.auto.sdk.CarA
                     kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException("tvLyricsArtist");
                     textView9 = null;
                 }
-                textView9.setText(songLyrics.getArtistName().length() > 0 ? songLyrics.getArtistName() : "Jaecoo J5 Player");
+                textView9.setText(songLyrics.getArtistName().length() > 0 ? songLyrics.getArtistName() : "WALI Almaz Player");
                 com.j5evo.carlink.car.CarMainActivity.this.populateLyricsView(songLyrics);
                 android.widget.TextView textView10 = com.j5evo.carlink.car.CarMainActivity.this.btnMiniLyrics;
                 if (textView10 == null) {

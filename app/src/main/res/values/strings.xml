@@ -37,10 +37,10 @@
     <string name="action_switch_to_browser">Buka Browser</string>
     <string name="action_switch_to_youtube">Buka YouTube</string>
     <string name="androidx_startup">androidx.startup</string>
-    <string name="app_name">J5Evo Carlink</string>
-    <string name="app_name_audio">J5Evo Audio</string>
-    <string name="app_name_browser">J5Evo Browser</string>
-    <string name="app_name_youtube">J5Evo YouTube</string>
+    <string name="app_name">WALI Carlink</string>
+    <string name="app_name_audio">WALI Audio</string>
+    <string name="app_name_browser">WALI Browser</string>
+    <string name="app_name_youtube">WALI YouTube</string>
     <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
     <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
     <string name="bottomsheet_action_collapse">Collapse the bottom sheet</string>

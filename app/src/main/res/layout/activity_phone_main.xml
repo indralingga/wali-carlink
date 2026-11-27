@@ -28,7 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="J5Evo Carlink"
+            android:text="WALI CarLink"
             android:fontFamily="@font/misans"
             android:letterSpacing="0.04"/>
         <LinearLayout
@@ -132,6 +132,53 @@
                     android:text="›"/>
             </LinearLayout>
             <LinearLayout
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:id="@+id/btn_phone_launch_car"
+                android:background="@drawable/bg_license_card"
+                android:paddingTop="18dp"
+                android:paddingBottom="18dp"
+                android:focusable="true"
+                android:clickable="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp">
+                <TextView
+                    android:textSize="26sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🚗"/>
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="16dp">
+                    <TextView
+                        android:textSize="17sp"
+                        android:textColor="#ffffff"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Buka Layar Dashboard CarLink (HU 10.4&quot;)"
+                        android:fontFamily="@font/misans"/>
+                    <TextView
+                        android:textSize="12sp"
+                        android:textColor="#00e5ff"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="Tampilan khusus Head Unit Wuling Almaz"/>
+                </LinearLayout>
+                <TextView
+                    android:textSize="24sp"
+                    android:textColor="#506674"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="›"/>
+            </LinearLayout>
+            <LinearLayout
                 android:gravity="center"
                 android:orientation="horizontal"
                 android:id="@+id/btn_phone_admin"
@@ -163,7 +210,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:text="Copyright © Ghany Cahyadi"
+            android:text="WALI Carlink • Komunitas Almaz Indonesia"
             android:fontFamily="@font/misans"
             android:letterSpacing="0.04"/>
     </LinearLayout>

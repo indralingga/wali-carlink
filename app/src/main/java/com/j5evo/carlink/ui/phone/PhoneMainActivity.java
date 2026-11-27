@@ -91,6 +91,15 @@ public final class PhoneMainActivity extends androidx.appcompat.app.AppCompatAct
                 com.j5evo.carlink.ui.phone.PhoneMainActivity.initViews$lambda$2(this.f$0, view);
             }
         });
+        android.view.View btnLaunchCar = findViewById(com.j5evo.carlink.R.id.btn_phone_launch_car);
+        if (btnLaunchCar != null) {
+            btnLaunchCar.setOnClickListener(new android.view.View.OnClickListener() {
+                @Override
+                public final void onClick(android.view.View view) {
+                    PhoneMainActivity.this.startActivity(new android.content.Intent(PhoneMainActivity.this, com.j5evo.carlink.car.CarMainActivity.class));
+                }
+            });
+        }
         android.widget.LinearLayout linearLayout3 = this.btnPhoneConfig;
         if (linearLayout3 == null) {
             kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException("btnPhoneConfig");

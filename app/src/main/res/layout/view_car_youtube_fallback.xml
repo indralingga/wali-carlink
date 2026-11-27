@@ -26,7 +26,7 @@
             android:textColor="#ff5252"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="JAECOO J5 • YOUTUBE PLAYER"
+            android:text="WULING ALMAZ • YOUTUBE PLAYER"
             android:fontFamily="sans-serif-medium"
             android:layout_marginStart="8dp"
             android:letterSpacing="0.08"/>
@@ -70,7 +70,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:maxWidth="400dp"
-                android:text="Chery Headunit OS menonaktifkan WebView bawaan. J5 Evo mendukung pemutar video mandiri (SmartTube / Eksternal) bebas iklan &amp; tetap berjalan saat mobil melaju."
+                android:text="Head Unit Almaz mendukung pemutar video mandiri (SmartTube / Eksternal) bebas iklan &amp; tetap berjalan saat mobil melaju."
                 android:lineSpacingExtra="3dp"/>
             <LinearLayout
                 android:gravity="center"
@@ -183,7 +183,7 @@
                             android:textColor="#ffffff"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="�� Chery &amp; J5"/>
+                            android:text="🚗 Wuling Almaz"/>
                     </LinearLayout>
                     <LinearLayout
                         android:gravity="center"

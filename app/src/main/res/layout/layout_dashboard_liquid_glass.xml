@@ -63,7 +63,7 @@
                 android:id="@+id/tv_brand_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="JAECOO"
+                android:text="WULING"
                 android:layout_marginStart="10dp"
                 android:letterSpacing="0.22"/>
             <TextView
@@ -76,7 +76,7 @@
                 android:paddingBottom="2dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="J5 EV"
+                android:text="ALMAZ RS"
                 android:paddingStart="8dp"
                 android:paddingEnd="8dp"
                 android:layout_marginStart="8dp"/>

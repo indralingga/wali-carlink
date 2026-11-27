@@ -94,7 +94,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Kode: J5-GHANY-MASTER"
+                android:text="Kode: WALI-MASTER-KEY"
                 android:fontFamily="monospace"/>
         </LinearLayout>
         <LinearLayout

@@ -19,7 +19,7 @@
             android:layout_height="match_parent"
             android:src="@drawable/bg_cyber_cockpit"
             android:scaleType="fitXY"
-            android:contentDescription="J5 EV Background Cockpit"
+            android:contentDescription="Wuling Almaz RS Cockpit"
             android:alpha="1"/>
         <View
             android:id="@+id/view_hub_scrim"
@@ -50,7 +50,7 @@
                 android:clickable="true"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="JAECOO  |  J5 EV"
+                android:text="WULING  |  ALMAZ RS (WALI)"
                 android:letterSpacing="0.15"/>
             <TextView
                 android:textSize="12sp"
@@ -321,7 +321,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="J5 Evo Carlink"
+                android:text="WALI CarLink"
                 android:fontFamily="@font/orbitron"
                 android:letterSpacing="0.05"/>
         </LinearLayout>
@@ -459,7 +459,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="J5 Evo Carlink · Siap Diputar"
+                            android:text="WALI Carlink · Siap Diputar"
                             android:maxLines="1"
                             android:fontFamily="@font/misans"/>
                     </LinearLayout>
@@ -729,7 +729,7 @@
                 android:id="@+id/tv_footer_ig"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="j5evo"
+                android:text="WALI"
                 android:fontFamily="@font/misans"
                 android:layout_marginStart="6dp"
                 android:letterSpacing="0.04"/>
@@ -757,7 +757,7 @@
                 android:id="@+id/tv_footer_web"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="j5evo.id"
+                android:text="almazindonesia.id"
                 android:fontFamily="@font/misans"
                 android:layout_marginStart="6dp"
                 android:letterSpacing="0.04"/>
@@ -1870,7 +1870,7 @@
                                 android:textColor="#ffffff"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="⚡ Sketsa Jaecoo J5 EV (Bawaan)"
+                                android:text="⚡ Siluet Wuling Almaz RS (Bawaan)"
                                 android:fontFamily="@font/misans"/>
                             <TextView
                                 android:textSize="11sp"
@@ -1963,7 +1963,7 @@
                             android:textColor="#a0d8f0"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="Untuk browse file foto baru dari galeri/file HP, buka aplikasi J5 Evo Link di HP Anda, masuk Pengaturan -&gt; &apos;Dari Galeri HP&apos;. Wallpaper akan otomatis langsung muncul di mobil."
+                            android:text="Untuk browse file foto baru dari galeri/file HP, buka aplikasi WALI Carlink di HP Anda, masuk Pengaturan -&gt; &apos;Dari Galeri HP&apos;. Wallpaper akan otomatis langsung muncul di mobil."
                             android:layout_weight="1"
                             android:fontFamily="@font/misans"
                             android:layout_marginStart="8dp"/>
@@ -2115,7 +2115,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="Mode Latar Belakang: Sketsa Jaecoo J5"
+                        android:text="Mode Latar Belakang: Siluet Wuling Almaz RS"
                         android:fontFamily="@font/misans"/>
                 </LinearLayout>
                 <TextView
@@ -2450,7 +2450,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:text="3. J5EVO AI CO-PILOT (INTEGRASI GOOGLE GEMINI)"
+                    android:text="3. WALI AI CO-PILOT (INTEGRASI GOOGLE GEMINI)"
                     android:fontFamily="@font/misans"
                     android:letterSpacing="0.04"/>
                 <LinearLayout
@@ -2618,7 +2618,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="42dp"
                             android:layout_marginTop="6dp"
-                            android:hint="Misal: J5 / Jaecoo / Evo"
+                            android:hint="Misal: WALI / Almaz / Halo Wuling"
                             android:singleLine="true"
                             android:inputType="text"
                             android:imeOptions="actionDone"
@@ -2745,7 +2745,7 @@
                     android:textColor="#00e5ff"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="✨ J5EVO AI CO-PILOT"
+                    android:text="✨ WALI AI CO-PILOT"
                     android:layout_centerVertical="true"
                     android:fontFamily="@font/misans"
                     android:letterSpacing="0.04"/>
@@ -2969,7 +2969,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="J5Evo Karaoke Player"
+                        android:text="WALI Karaoke Player"
                         android:maxLines="1"/>
                 </LinearLayout>
                 <TextView
@@ -3133,7 +3133,7 @@
                         android:textColor="#80ffffff"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="J5Evo Video Player"/>
+                        android:text="WALI Video Player"/>
                 </LinearLayout>
                 <SeekBar
                     android:id="@+id/seekbar_fullscreen"
@@ -3375,7 +3375,7 @@
                             android:textColor="#809fb0"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Chery Jaecoo J5 EV • VHAL Sensor Inspector"
+                            android:text="Wuling Almaz RS • Pateo Telemetry Inspector"
                             android:fontFamily="@font/misans"/>
                     </LinearLayout>
                 </LinearLayout>
