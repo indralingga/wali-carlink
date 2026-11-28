@@ -24,6 +24,7 @@ public final class LicenseManager {
     private static final android.os.Handler mainHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private static final okhttp3.MediaType JSON_MEDIA = okhttp3.MediaType.INSTANCE.get("application/json; charset=utf-8");
     private static final java.util.Set<java.lang.String> HARDCODED_LICENSED_DEVICE_IDS = kotlin.collections.SetsKt.setOf("a506eb87a0ac8276");
+    private static volatile java.lang.String cachedDeviceId = null;
     public static final int $stable = 8;
 
     private LicenseManager() {
@@ -45,6 +46,18 @@ public final class LicenseManager {
 
     public final java.lang.String getDeviceId(android.content.Context context) throws java.lang.Throwable {
         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(context, "context");
+        if (cachedDeviceId != null && cachedDeviceId.length() > 0) {
+            return cachedDeviceId;
+        }
+        try {
+            android.content.Context appCtx = context.getApplicationContext() != null ? context.getApplicationContext() : context;
+            android.content.SharedPreferences sp = appCtx.getSharedPreferences(PREFS_NAME, 0);
+            java.lang.String saved = sp.getString("cached_device_id", null);
+            if (saved != null && saved.length() > 0) {
+                cachedDeviceId = saved;
+                return saved;
+            }
+        } catch (java.lang.Throwable ignored) {}
         try {
             java.util.UUID uuidFromString = java.util.UUID.fromString("edef8ba9-79d6-4ace-a3c8-27dcd51d21ed");
             if (android.media.MediaDrm.isCryptoSchemeSupported(uuidFromString)) {
@@ -77,6 +90,11 @@ public final class LicenseManager {
                                 } else {
                                     mediaDrm2.release();
                                 }
+                                cachedDeviceId = strTake;
+                                try {
+                                    android.content.Context appCtx2 = context.getApplicationContext() != null ? context.getApplicationContext() : context;
+                                    appCtx2.getSharedPreferences(PREFS_NAME, 0).edit().putString("cached_device_id", strTake).apply();
+                                } catch (java.lang.Throwable ignored) {}
                                 return strTake;
                             }
                         }
@@ -106,8 +124,11 @@ public final class LicenseManager {
         }
         try {
             java.lang.String string = android.provider.Settings.Secure.getString(context.getContentResolver(), "android_id");
-            return string == null ? "UNKNOWN_DEVICE" : string;
+            java.lang.String result = string == null ? "UNKNOWN_DEVICE" : string;
+            cachedDeviceId = result;
+            return result;
         } catch (java.lang.Exception unused) {
+            cachedDeviceId = "UNKNOWN_DEVICE";
             return "UNKNOWN_DEVICE";
         }
     }

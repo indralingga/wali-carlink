@@ -28,3 +28,8 @@ prebuilt/test_smali_rebuilt.apk
 prebuilt/temp_*
 
 
+
+prebuilt/apktool.jar
+
+gradle/gradle-daemon-jvm.properties
+

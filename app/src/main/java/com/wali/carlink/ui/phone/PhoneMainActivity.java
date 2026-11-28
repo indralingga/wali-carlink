@@ -9,6 +9,7 @@ public final class PhoneMainActivity extends androidx.appcompat.app.AppCompatAct
     private android.widget.LinearLayout btnPhoneConfig;
     private android.widget.LinearLayout btnPhoneLicenseMenu;
     private androidx.appcompat.app.AlertDialog licenseStatusDialog;
+    private androidx.appcompat.app.AlertDialog adminPanelDialog;
     private final android.os.Handler mainHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private android.widget.TextView tvMenuLicenseStatus;
 
@@ -219,6 +220,11 @@ public final class PhoneMainActivity extends androidx.appcompat.app.AppCompatAct
     }
 
     private final void showLicenseStatusDialog() throws java.lang.Throwable {
+        if (this.licenseStatusDialog != null && this.licenseStatusDialog.isShowing()) {
+            try {
+                this.licenseStatusDialog.dismiss();
+            } catch (java.lang.Throwable ignored) {}
+        }
         android.view.View viewInflate = getLayoutInflater().inflate(com.wali.carlink.R.layout.dialog_license_status, (android.view.ViewGroup) null);
         final android.widget.TextView textView = (android.widget.TextView) viewInflate.findViewById(com.wali.carlink.R.id.tv_dialog_license_badge);
         final android.widget.TextView textView2 = (android.widget.TextView) viewInflate.findViewById(com.wali.carlink.R.id.tv_dialog_license_desc);
@@ -775,6 +781,11 @@ public final class PhoneMainActivity extends androidx.appcompat.app.AppCompatAct
     }
 
     private final void showAdminPanelDialog() {
+        if (this.adminPanelDialog != null && this.adminPanelDialog.isShowing()) {
+            try {
+                this.adminPanelDialog.dismiss();
+            } catch (java.lang.Throwable ignored) {}
+        }
         com.wali.carlink.ui.phone.PhoneMainActivity phoneMainActivity = this;
         android.view.View viewInflate = android.view.LayoutInflater.from(phoneMainActivity).inflate(com.wali.carlink.R.layout.dialog_admin_panel, (android.view.ViewGroup) null);
         android.widget.ImageButton imageButton = (android.widget.ImageButton) viewInflate.findViewById(com.wali.carlink.R.id.btn_admin_close);
@@ -787,6 +798,9 @@ public final class PhoneMainActivity extends androidx.appcompat.app.AppCompatAct
         final android.widget.TextView textView = (android.widget.TextView) viewInflate.findViewById(com.wali.carlink.R.id.tv_admin_empty);
         final androidx.appcompat.app.AlertDialog alertDialogCreate = new androidx.appcompat.app.AlertDialog.Builder(phoneMainActivity, android.R.style.Theme.Black.NoTitleBar.Fullscreen).setView(viewInflate).create();
         kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(alertDialogCreate, "create(...)");
+        this.adminPanelDialog = alertDialogCreate;
+        alertDialogCreate.setCancelable(true);
+        alertDialogCreate.setCanceledOnTouchOutside(true);
         final java.util.ArrayList arrayList = new java.util.ArrayList();
         final com.wali.carlink.ui.phone.PhoneMainActivity$showAdminPanelDialog$adapter$1 phoneMainActivity$showAdminPanelDialog$adapter$1 = new com.wali.carlink.ui.phone.PhoneMainActivity$showAdminPanelDialog$adapter$1(arrayList, this, progressBar, textView);
         listView.setAdapter((android.widget.ListAdapter) phoneMainActivity$showAdminPanelDialog$adapter$1);
