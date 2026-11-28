@@ -9,6 +9,7 @@ public final class PhoneMainActivity extends androidx.appcompat.app.AppCompatAct
     private android.widget.LinearLayout btnPhoneConfig;
     private android.widget.LinearLayout btnPhoneLicenseMenu;
     private androidx.appcompat.app.AlertDialog licenseStatusDialog;
+    private androidx.appcompat.app.AlertDialog activateDialog;
     private androidx.appcompat.app.AlertDialog adminPanelDialog;
     private final android.os.Handler mainHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private android.widget.TextView tvMenuLicenseStatus;
@@ -16,6 +17,13 @@ public final class PhoneMainActivity extends androidx.appcompat.app.AppCompatAct
     @Override // androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
     protected void onCreate(android.os.Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!isTaskRoot()) {
+            android.content.Intent intent = getIntent();
+            if (intent != null && intent.hasCategory(android.content.Intent.CATEGORY_LAUNCHER) && android.content.Intent.ACTION_MAIN.equals(intent.getAction())) {
+                finish();
+                return;
+            }
+        }
         com.wali.carlink.utils.CarSettingsManager.INSTANCE.ensureCurrentAsDefaultLocked(this);
         setContentView(com.wali.carlink.R.layout.activity_phone_main);
         checkAndRequestAllPermissions();
@@ -619,6 +627,12 @@ public final class PhoneMainActivity extends androidx.appcompat.app.AppCompatAct
     }
 
     private final void showActivateDialog() throws java.lang.Throwable {
+        if (this.activateDialog != null && this.activateDialog.isShowing()) {
+            try {
+                this.activateDialog.dismiss();
+            } catch (java.lang.Throwable ignored) {}
+        }
+        this.activateDialog = null;
         com.wali.carlink.ui.phone.PhoneMainActivity phoneMainActivity = this;
         android.view.View viewInflate = android.view.LayoutInflater.from(phoneMainActivity).inflate(com.wali.carlink.R.layout.dialog_activate_license, (android.view.ViewGroup) null);
         final android.widget.EditText editText = (android.widget.EditText) viewInflate.findViewById(com.wali.carlink.R.id.et_act_phone);
@@ -634,6 +648,16 @@ public final class PhoneMainActivity extends androidx.appcompat.app.AppCompatAct
         }
         final androidx.appcompat.app.AlertDialog alertDialogCreate = new androidx.appcompat.app.AlertDialog.Builder(phoneMainActivity).setView(viewInflate).setCancelable(true).create();
         kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(alertDialogCreate, "create(...)");
+        this.activateDialog = alertDialogCreate;
+        alertDialogCreate.setOnCancelListener(new android.content.DialogInterface.OnCancelListener() {
+            @Override
+            public void onCancel(android.content.DialogInterface dialogInterface) {
+                PhoneMainActivity.this.activateDialog = null;
+                try {
+                    PhoneMainActivity.this.showLicenseStatusDialog();
+                } catch (java.lang.Throwable ignored) {}
+            }
+        });
         android.view.Window window = alertDialogCreate.getWindow();
         if (window != null) {
             window.setBackgroundDrawableResource(android.R.color.transparent);
@@ -674,7 +698,7 @@ public final class PhoneMainActivity extends androidx.appcompat.app.AppCompatAct
     /* JADX INFO: Access modifiers changed from: private */
     public static final void showActivateDialog$lambda$16(androidx.appcompat.app.AlertDialog dialog, android.view.View view) {
         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(dialog, "$dialog");
-        dialog.dismiss();
+        dialog.cancel();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -712,8 +736,12 @@ public final class PhoneMainActivity extends androidx.appcompat.app.AppCompatAct
                 if (z) {
                     android.widget.Toast.makeText(this$0, message, 1).show();
                     dialog.dismiss();
+                    this$0.activateDialog = null;
                     this$0.updateLicenseUi();
                     this$0.notifyLicenseUpdated();
+                    try {
+                        this$0.showLicenseStatusDialog();
+                    } catch (java.lang.Throwable ignored) {}
                     return;
                 }
                 android.widget.Toast.makeText(this$0, message, 1).show();
@@ -1268,5 +1296,53 @@ public final class PhoneMainActivity extends androidx.appcompat.app.AppCompatAct
         if (!arrayList2.isEmpty()) {
             androidx.core.app.ActivityCompat.requestPermissions(this, (java.lang.String[]) arrayList2.toArray(new java.lang.String[0]), 1001);
         }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (this.activateDialog != null && this.activateDialog.isShowing()) {
+            try {
+                this.activateDialog.cancel();
+            } catch (java.lang.Throwable ignored) {}
+            return;
+        }
+        if (this.licenseStatusDialog != null && this.licenseStatusDialog.isShowing()) {
+            try {
+                this.licenseStatusDialog.dismiss();
+            } catch (java.lang.Throwable ignored) {}
+            this.licenseStatusDialog = null;
+            return;
+        }
+        if (this.adminPanelDialog != null && this.adminPanelDialog.isShowing()) {
+            try {
+                this.adminPanelDialog.dismiss();
+            } catch (java.lang.Throwable ignored) {}
+            this.adminPanelDialog = null;
+            return;
+        }
+        super.onBackPressed();
+    }
+
+    @Override
+    protected void onDestroy() {
+        try {
+            if (this.activateDialog != null && this.activateDialog.isShowing()) {
+                this.activateDialog.dismiss();
+            }
+        } catch (java.lang.Throwable ignored) {}
+        this.activateDialog = null;
+        try {
+            if (this.licenseStatusDialog != null && this.licenseStatusDialog.isShowing()) {
+                this.licenseStatusDialog.dismiss();
+            }
+        } catch (java.lang.Throwable ignored) {}
+        this.licenseStatusDialog = null;
+        try {
+            if (this.adminPanelDialog != null && this.adminPanelDialog.isShowing()) {
+                this.adminPanelDialog.dismiss();
+            }
+        } catch (java.lang.Throwable ignored) {}
+        this.adminPanelDialog = null;
+        super.onDestroy();
     }
 }
